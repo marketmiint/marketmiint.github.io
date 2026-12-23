@@ -6,7 +6,6 @@
   const ON_PAGES = location.hostname.endsWith("github.io");
   // big daily files live on the repo's "data" branch (force-pushed, so they never bloat the site)
   const DATA = ON_PAGES ? "https://raw.githubusercontent.com/marketmiint/marketmiint.github.io/data/" : ROOT + "_data/";
-  const TG = "https://t.me/addlist/nbJ1it_56oo0MzM1";
   if (!document.querySelector('link[href*="assets/nav.css"]')) {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = ROOT + "assets/nav.css"; document.head.appendChild(l);
   }
@@ -91,7 +90,11 @@
     } else if (kind === "indices" && day > (o.day || "")) {
       for (const x of o.indices) { const u = String(x.name).toUpperCase(), v = L.i[u] || L.i[u + " INDEX"]; if (v) { x.official = Object.assign({}, x.official, { close: v[0], chg: v[1] }); used = true; } }
     } else if (kind === "co" && o.px && day > (o.px.d || "") || kind === "co" && o.px && o.px.live) {
-      const x = q(o.sym); if (x) { Object.assign(o.px, { last: x[0], chg: x[1], d: day, live: liveOpen(L) ? hm : null }); used = true; }
+      const x = q(o.sym);
+      // split or bonus today: bring the saved prices to the new share count (NSE's day % is already adjusted)
+      const f = x && x[1] != null && o.px.last ? x[0] / (1 + x[1] / 100) / o.px.last : 1;
+      if (!o.px.live && !o.px.adj && Math.abs(f - 1) > 0.15) { o.px.adj = f; for (const n of ["h52", "l52"]) if (o.px[n]) o.px[n] *= f; if (o.px.c) o.px.c = o.px.c.map(v => v == null ? v : v * f); }
+      if (x) { Object.assign(o.px, { last: x[0], chg: x[1], d: day, live: liveOpen(L) ? hm : null }); used = true; }
       for (const r of o.peers || []) { const y = q(r.s); if (y) { r.p = y[0]; r.c = y[1]; } }
     }
     if (used) { liveUsed = true; badge(); }
@@ -125,7 +128,9 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
   }
   const onLive = f => liveSubs.push(f);
-  // faster prices from outside (mmangel.js: owner-only Angel One ticks) patch the live data in place and redraw the page
+  // the live day the page is showing: { day, open, hm }, or null when the numbers are the saved close
+  const liveInfo = () => liveUsed && liveD ? { day: liveD.t.slice(0, 10), open: liveOpen(liveD), hm: liveD.t.slice(11, 16) } : null;
+  // faster prices from outside patch the live data in place and redraw the page
   function pushLive(patch) {
     if (!liveD) return false;
     try { patch(liveD); } catch (e) { return false; }
@@ -186,8 +191,8 @@
       if (!input.value.trim()) { box.hidden = true; return; }
       box.innerHTML = items.length ? items.map((r, i) => { const t = r.idx ? "Index" : r.t || "Stock";
           return `<a href="${stockUrl(r.s)}" data-i="${i}" class="${i === on ? "on" : ""}">${logo(r.s, r.n, r.lg, "sm")}
-          <span class="l"><b>${esc(r.n)}</b><small>${esc(r.s)}${t === "Index" ? "" : " · NSE"}${r.i ? " · " + esc(r.i) : ""}</small></span>
-          <span class="r"><em class="ty ${t}">${t}</em>${r.p != null ? `<br>${inr(r.p)} <span class="${cls(r.c)}">${pct(r.c, 2)}</span>` : ""}</span></a>`; }).join("")
+          <span class="l"><b>${esc(r.n)}</b><small>${esc(r.s)}${t === "Index" ? "" : " · " + (r.x || "NSE")}${r.i ? " · " + esc(r.i) : ""}</small></span>
+          <span class="r"><em class="ty ${t}">${r.x || t}</em>${r.p != null ? `<br>${inr(r.p)} <span class="${cls(r.c)}">${pct(r.c, 2)}</span>` : ""}</span></a>`; }).join("")
         : `<div class="empty">No NSE stock, ETF or index matches “${esc(input.value)}”.</div>`;
       if (innerWidth <= 760) box.style.top = Math.round(input.getBoundingClientRect().bottom + 8) + "px";
       box.hidden = false;
@@ -223,16 +228,16 @@
     more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
     srch: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   };
-  const svg = (p, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const svg = (p, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   // [path, label, short label, icon, description]
   const TABS = [
     ["earnings/", "Earnings", "Earnings", I.earn, "Every quarterly result, graded"],
-    ["orders/", "Order wins", "Orders", I.order, "Live order wins and their size"],
+    ["orders/", "Order wins", "Orders", I.order, "Order wins and their size"],
     ["charts/", "Charts", "Charts", I.chart, "Full charts: drawing tools, indicators, every order, result, split and bonus"],
-    ["market/", "Market", "Market", I.mkt, "Is it a good time to buy? Safety light, breadth, indices, index valuation, your own index"],
+    ["market/", "Market", "Market", I.mkt, "Market mood, breadth, indices, index valuation and your own index"],
     ["strength/", "Sector strength", "Strength", I.str, "Which industries and indices lead the market"],
     ["screener/?v=inst", "FII + DII buying", "FII + DII", I.scr, "Stocks institutions keep adding"],
-    ["about/", "About", "About", I.about, "Who we are, where the numbers come from"],
+    ["about/", "About", "About", I.about, "Where the numbers come from and how they are worked out"],
   ];
   // Earnings has 4 views; the full table (screener/) and heatmap (heatmap/) are their own pages but sit under Earnings
   const EARN_VIEWS = [["earnings/", "Results"], ["screener/", "Full table"], ["heatmap/", "Heatmap"], ["pead/", "PEAD"], ["earnings/?v=upcoming", "Upcoming"]];
@@ -247,29 +252,16 @@
     return (TABS.find(t => t[0] && rest.startsWith(t[0])) || [""])[0];
   })();
 
+  const atHome = /^(index\.html)?$/.test(location.href.replace(/[?#].*$/, "").slice(ROOT.length));
   function header() {
     const h = document.createElement("header");
     h.className = "mmh";
-    h.innerHTML = `<div class="in"><div class="row1">
-        <a class="brand" href="${ROOT}"><img src="${ROOT}logo.png" alt=""><span>MARKET MINT</span></a>
-        <div class="tools"><button type="button" class="tbtn" aria-haspopup="true" aria-expanded="false">${svg(I.more ? '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' : "", 18)}<span>Products</span><i>▾</i></button>
-          <div class="tmenu" hidden>${[["Pages",[0,1,2,5,6]],["Tools",[3,4,7]]].map(g => `<div class="tcol"><div class="tgh">${g[0]}</div>${g[1].map(i => TABS[i]).filter(Boolean).map(t => `<a href="${ROOT}${t[0]}" class="${t[0] === here ? "on" : ""}"><span class="ti">${svg(t[3], 18)}</span><span class="tt">${t[1]}</span></a>`).join("")}</div>`).join("")}</div></div>
-        <nav class="tabs" aria-label="Sections">${TABS.map(t => `<a href="${ROOT}${t[0]}" class="${t[0] === here ? "on" : ""}" title="${t[1]}" aria-label="${t[1]}">${svg(t[3])}<span>${t[1]}</span></a>`).join("")}</nav>
-        <label class="hs">${svg(I.srch, 16)}<input type="search" placeholder="Search any NSE stock" autocomplete="off" aria-label="Search stocks"></label>
-        <span class="mmlive" hidden></span>
-        <a class="join" href="${TG}" target="_blank" rel="noopener">Join Telegram</a></div></div>`;
+    if (atHome) h.classList.add("home");   // home has its own large search box
+    h.innerHTML = `<div class="in"><a class="brand" href="${ROOT}" aria-label="Market Mint, home"><img src="${ROOT}logo.png" alt=""><span>Market Mint</span></a>
+      <nav class="tabs" aria-label="Sections"><a href="${ROOT}" class="${here === "" && atHome ? "on" : ""}">Home</a>${TABS.map(t => `<a href="${ROOT}${t[0]}" class="${t[0] === here ? "on" : ""}" title="${t[4]}">${t[2]}</a>`).join("")}</nav>
+      <span class="mmlive" hidden></span>
+      <label class="hs">${svg(I.srch, 16)}<input type="search" placeholder="Search stocks" autocomplete="off" aria-label="Search stocks"></label></div>`;
     document.body.prepend(h);
-    const tb = h.querySelector(".tbtn"), tm = h.querySelector(".tmenu");
-    tb.onclick = e => { e.stopPropagation(); tm.hidden = !tm.hidden; tb.setAttribute("aria-expanded", String(!tm.hidden)); };
-    document.addEventListener("click", e => { if (!e.target.closest(".tools")) { tm.hidden = true; tb.setAttribute("aria-expanded", "false"); } });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") tm.hidden = true; });
-    // wait for the whole page: pages with their own (versioned) mmsync.js tag must not also get an old cached copy
-    const addSync = () => { if (!window.MMSync && !document.querySelector('script[src*="mmsync.js"]')) { const sc = document.createElement("script"); sc.src = ROOT + "assets/mmsync.js"; document.head.appendChild(sc); } };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSync); else addSync();
-    // the Products menu must stay on the screen (on tablets it spilled 90px off the right edge)
-    tb.addEventListener("click", () => requestAnimationFrame(() => { if (tm.hidden) return; tm.style.marginLeft = "";
-      const over = tm.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
-      if (over > 0) tm.style.marginLeft = -over + "px"; }));
     attachSearch(h.querySelector(".hs input"));
     // phone bottom bar: 4 main sections + More
     const main = TABS.slice(0, 4), rest = TABS.slice(4);
@@ -292,11 +284,8 @@
   function footer() {
     if (document.querySelector("footer.mmf")) return;
     const f = document.createElement("footer");
-    f.className = "mmf wrap";
-    f.innerHTML = `<b>Disclaimer:</b> Market Mint is not registered with SEBI as an investment adviser or research analyst. Everything on this site is for learning and research only,
-      not a recommendation to buy or sell any stock. Do your own research or talk to a SEBI-registered adviser before you invest.
-      Numbers come from NSE filings, NSE bhavcopy, niftyindices.com and Yahoo Finance and can have gaps or delays. <span id="mmUpd"></span>
-      <br><a href="${ROOT}about/">About Market Mint</a> · <a href="${TG}" target="_blank" rel="noopener">Join us on Telegram</a>`;
+    f.className = "mmf";
+    f.innerHTML = `<div><span>Numbers come from NSE filings, NSE bhavcopy, niftyindices.com and Yahoo Finance and can have gaps or delays</span><span id="mmUpd"></span></div>`;
     document.body.appendChild(f);
     if (updAt) updated(updAt);
   }
@@ -307,7 +296,7 @@
     updAt = t;
     const s = fmtWhen(t);
     const e = document.getElementById("mmUpd");
-    if (e) e.textContent = "Data updated " + s + ".";
+    if (e) e.textContent = "Data updated " + s;
     document.querySelectorAll("[data-upd]").forEach(x => x.textContent = "Updated " + s + ".");
   }
   function fmtWhen(t) {
@@ -334,9 +323,9 @@
     points.forEach((v, i) => { if (v != null) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); });
     const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
       const v = hi - f * (hi - lo), y = Y(v);
-      return `<line x1="${P.l}" x2="${w - P.r}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${w - P.r + 6}" y="${y + 4}" font-size="11" fill="var(--muted)">${v >= 1000 ? Math.round(v).toLocaleString("en-IN") : v.toFixed(v >= 100 ? 0 : 1)}</text>`;
+      return `<line x1="${P.l}" x2="${w - P.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${w - P.r + 6}" y="${y + 4}" font-size="11" fill="var(--muted)">${v >= 1000 ? Math.round(v).toLocaleString("en-IN") : v.toFixed(v >= 100 ? 0 : 1)}</text>`;
     }).join("");
-    const bl = base != null ? `<line x1="${P.l}" x2="${w - P.r}" y1="${Y(base)}" y2="${Y(base)}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${P.l + 4}" y="${Y(base) - 5}" font-size="11" font-weight="700" fill="var(--amber)">pivot ${base.toFixed(1)}</text>` : "";
+    const bl = base != null ? `<line x1="${P.l}" x2="${w - P.r}" y1="${Y(base)}" y2="${Y(base)}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${P.l + 4}" y="${Y(base) - 5}" font-size="11" fill="var(--amber)">pivot ${base.toFixed(1)}</text>` : "";
     const lab = labels.map(([i, t]) => `<text x="${X(i)}" y="${h - 4}" font-size="11" fill="var(--muted)" text-anchor="${i === 0 ? "start" : i >= points.length - 1 ? "end" : "middle"}">${esc(t)}</text>`).join("");
     const mk = marks.filter(m => points[m.i] != null).map(m => {
       const x = X(m.i), y = Y(points[m.i]);
@@ -345,10 +334,8 @@
         : `<circle cx="${x}" cy="${y}" r="5.5" fill="var(--amber)" stroke="var(--card)" stroke-width="2"><title>${esc(m.label)}</title></circle>`;
     }).join("");
     const last = ok[ok.length - 1];
-    const area = d + `L${X(points.length - 1)} ${h - P.b}L${X(points.findIndex(v => v != null))} ${h - P.b}Z`;
     return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Chart">
-      <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".16"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-      ${grid}<path d="${area}" fill="url(#${id})"/>${bl}<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
+      ${grid}${bl}<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.75" stroke-linejoin="round"/>
       <circle cx="${X(points.length - 1)}" cy="${Y(last)}" r="3.5" fill="${col}"/>${mk}${lab}</svg>`;
   }
   const spark = (a, w = 96, h = 30) => {
@@ -371,29 +358,16 @@
     return { stage: st, pivot, vs_pivot: vs };
   }
 
-  // Share button: phone share sheet (WhatsApp, Telegram, ...) or copy the link on a computer.
-  // <button class="shr" data-share-url="..." data-share-text="...">  - one click handler for every page
+  // short message at the bottom of the screen
   function toast(msg) {
     let t = document.querySelector(".mmtoast");
     if (!t) { t = document.createElement("div"); t.className = "mmtoast"; document.body.appendChild(t); }
     t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2200);
   }
-  async function share(url, text) {
-    if (navigator.share) { try { await navigator.share({ title: "Market Mint", text, url }); } catch (e) {} return; }
-    try { await navigator.clipboard.writeText((text ? text + "\n" : "") + url); toast("Link copied, paste it anywhere to share"); }
-    catch (e) { window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text || ""), "_blank", "noopener"); }
-  }
-  const SHARE_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
-  const shareBtn = (url, text, label = "") => `<button class="shr" type="button" data-share-url="${esc(url)}" data-share-text="${esc(text || "")}" title="Share" aria-label="Share">${SHARE_ICON}${label ? `<span>${esc(label)}</span>` : ""}</button>`;
-  document.addEventListener("click", e => {
-    const b = e.target.closest("[data-share-url]"); if (!b) return;
-    e.preventDefault(); e.stopPropagation(); share(b.dataset.shareUrl, b.dataset.shareText);
-  });
-
   // shared top-cards strip: MM.strip(el, title, asof, [{rk, pct, down, name, sub, bars, lines:[[label,value]], ft, href|click}])
   function strip(el, title, asof, items) {
     el.innerHTML = `<section class="panel strip"><h2 class="ph"><span>${esc(title)}</span><span class="muted" style="font-size:13px;font-weight:500">${esc(asof || "")}</span></h2><div class="cards">${items.map((r, i) =>
-      `<${r.href ? "a href=\"" + r.href + "\"" : "div"} class="gc${r.down ? " dn" : ""}" data-i="${i}" title="${esc(r.tip || "Click to open")}" ${r.href ? 'style="text-decoration:none;color:inherit"' : ""}><span class="rk">#${i + 1}</span><span class="gp" title="${esc(r.ptip || "")}">${esc(r.pct)}</span><b>${esc(r.name)}</b><small>${esc(r.sub || "")}</small>${r.bars || ""}${(r.lines || []).map(l => `<div class="ln"><span>${esc(l[0])}</span><b style="display:inline;margin:0">${esc(l[1])}</b></div>`).join("")}${r.ft ? `<span class="ft">${esc(r.ft)}</span>` : ""}</${r.href ? "a" : "div"}>`).join("")}</div></section>`;
+      `<${r.href ? "a href=\"" + r.href + "\"" : "div"} class="gc${r.down ? " dn" : ""}" data-i="${i}" title="${esc(r.tip || "Click to open")}" ${r.href ? 'style="text-decoration:none;color:inherit"' : ""}><span class="rk">${i + 1}</span><span class="gp" title="${esc(r.ptip || "")}">${esc(r.pct)}</span><b>${esc(r.name)}</b><small>${esc(r.sub || "")}</small>${r.bars || ""}${(r.lines || []).map(l => `<div class="ln"><span>${esc(l[0])}</span><b style="display:inline;margin:0">${esc(l[1])}</b></div>`).join("")}${r.ft ? `<span class="ft">${esc(r.ft)}</span>` : ""}</${r.href ? "a" : "div"}>`).join("")}</div></section>`;
     el.querySelectorAll(".gc[data-i]").forEach(c => { const r = items[+c.dataset.i]; if (r.click) c.onclick = () => r.click(); });
   }
   // drag-to-resize table columns; widths are remembered per table (double-click a handle to reset)
@@ -617,7 +591,7 @@
   };
   // an order link to NSE's data file opens as code: say so beside it
   const noPdf = u => /REG30_PARA_B[^/]*\.xml$/i.test(u || "") ? `<span class="nopdf" style="display:inline-block;align-self:center;font-size:12px;font-weight:500;color:var(--muted)" title="The company's PDF letter has not been matched to this order yet, so the link opens NSE's raw data file, which looks like code.">No PDF letter yet: opens NSE's data file</span>` : "";
-  window.MM = { noPdf, ost, strip, resizable, rtName, rtPill, smallBase, share, shareBtn, toast, ROOT, DATA, TG, esc, inr, crs, pct, cls, capOf, stockUrl, fmtDate, fmtShort, index, getJSON, attachSearch, lineChart, spark,
+  window.MM = { liveInfo, noPdf, ost, strip, resizable, rtName, rtPill, smallBase, toast, ROOT, DATA, esc, inr, crs, pct, cls, capOf, stockUrl, fmtDate, fmtShort, index, getJSON, attachSearch, lineChart, spark,
                 TABS, svg, I, logo, co, STAGE, stagePill, stageOf, updated, earnViews,
                 live, applyLive, onLive, pushLive, liveOpen, liveShown, _liveNow: () => liveD };
   // Show which filters are on: a filter that differs from its starting value gets a green outline,
@@ -645,3 +619,14 @@
   header();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", footer); else footer();
 })();
+
+// if the data can't be fetched, say so instead of leaving "Loading…"
+addEventListener("unhandledrejection", e => {
+  if (!/fetch|load failed|network/i.test(String(e.reason && e.reason.message || e.reason)) || document.getElementById("neterr")) return;
+  const m = document.querySelector("main"); if (!m) return;
+  const d = document.createElement("div"); d.id = "neterr"; d.setAttribute("role", "alert");
+  d.style.cssText = "display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin:16px 0;font-size:14px";
+  d.innerHTML = 'The data did not load. Check the internet connection, then reload<button type="button" style="font:inherit;height:36px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer">Reload</button>';
+  d.lastChild.onclick = () => location.reload(); m.prepend(d);
+  m.querySelectorAll("*").forEach(x => { if (!x.children.length && x.textContent.trim() === "Loading…") x.textContent = "Not loaded"; });
+});

@@ -8,32 +8,26 @@
 <meta name="description" content="Which industries and indices lead the market: RS score, status and member strength for every NSE index and industry.">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/nav.css?v=d74b52f0">
 <link rel="stylesheet" href="../assets/mm.css?v=4124c663">
 <style>
-:root{--s-out:#2e9d57;--s-acc:#3b55c4;--s-con:#e08a2c;--s-und:#d9473f}
-.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
-.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;background:var(--soft);border-radius:10px;padding:3px}
+:root{--s-out:var(--up);--s-acc:color-mix(in srgb,var(--up) 55%,var(--muted));--s-con:var(--muted);--s-und:var(--down)}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .dgrid>div{min-width:0}
-.seg button{border:0;background:none;padding:7px 14px;border-radius:8px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--card);color:var(--mint-d);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.top input[type=search]{flex:1;min-width:220px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14.5px}
+.top input[type=search]{flex:1;min-width:220px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14px}
 .top .found{color:var(--muted);font-size:13px}
 .bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.btn2{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.btn2.on{border-color:var(--mint-d);color:var(--mint-d)}
-.btn2 .n{background:var(--mint-d);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
-.chipsx{display:flex;gap:6px;flex-wrap:wrap}
-.chipsx button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--muted)}
-.chipsx button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.btn2{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:0 12px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn2.on{background:var(--soft)}
+.btn2 .n{background:var(--mint-d);color:var(--on-acc);border-radius:8px;font-size:12px;padding:0 6px;border-radius:4px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:24px}
 .pane[hidden]{display:none}
-.pane h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pane h4{margin:0 0 8px;font-size:14px;font-weight:500}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 18px}
-.fgrid label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.fgrid label{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
 .rng{display:flex;gap:6px;align-items:center}
-.rng input{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 9px;font:inherit;font-size:14px}
+.rng input{width:100%;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 9px;font:inherit;font-size:14px}
 .stl{display:flex;flex-direction:column;gap:5px}
 .stl label{display:flex;gap:8px;align-items:center;font-weight:500;margin:0;cursor:pointer}
 .stl input{width:16px;height:16px;accent-color:var(--mint-d)}
@@ -42,55 +36,52 @@
 .pft{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-bottom:16px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.tile:hover,.tile.on{border-color:var(--mint-d)}
 .tile .h{display:flex;gap:8px;align-items:center}
 .tile .rk{color:var(--muted);font-size:13px}
-.tile .nm{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-.tile .mc{background:var(--soft);border-radius:999px;font-size:11.5px;font-weight:600;padding:1px 8px;color:var(--muted)}
-.tile .sc{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
-.tile .sub{font-size:12px;color:var(--muted);margin:2px 0 0}
-.mb{display:flex;gap:2px;width:72px;height:6px}
-.mb i{display:block;height:100%;border-radius:3px}
+.tile .nm{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.tile .sc{font-weight:500;font-size:17px;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:13px;color:var(--muted);margin:2px 0 0}
 .tile svg{width:100%;height:auto;display:block}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--muted)}.pill b{color:var(--ink);font-weight:500}.pill b.up{color:var(--up)}.pill b.dn,.pill b.down{color:var(--down)}
 table.st td,table.st th{text-align:right;white-space:nowrap}
 table.st td:first-child,table.st th:first-child,table.st td:nth-child(2),table.st th:nth-child(2){text-align:left}
 table.st tr[data-k]{cursor:pointer}
 table.st tr[data-k]:hover td{background:var(--soft)}
 #detail{scroll-margin-top:130px}
-.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .dh h3{margin:0;font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.dh .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
-.dh .big small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
-.chartbox{padding:8px 12px}
+.dh .big{font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.dh .big small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.chartbox{padding:12px 0}
 .chartbox svg{width:100%;height:auto;display:block}
 .help{font-size:13px;color:var(--muted);line-height:1.55}
 .help b{color:var(--ink)}
-.links{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 18px 0;font-size:13px}
-.links a{margin-left:auto;font-weight:600;color:var(--mint-d);white-space:nowrap}
-/* dark mode: dark text on bright accents */
-@media (prefers-color-scheme: dark){
-:root:not([data-theme="light"]) *{--s-acc:#7d93ff}
-}
-:root[data-theme="dark"] *{--s-acc:#7d93ff}
+.links{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0 0;font-size:13px}
+.links a{margin-left:auto;font-weight:500;color:var(--mint-d);white-space:nowrap}
+.btn2{height:36px}
+.grid{gap:24px;margin-bottom:24px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.tile:hover{border-color:color-mix(in srgb,var(--ink) 24%,transparent)}.tile.on{border-color:var(--mint-d)}
+.tile svg{margin-top:12px}.tile .sub{font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list{margin-top:24px}.tile .sc{font-size:24px;line-height:28px}
+.dh h3{font-size:24px;font-weight:500}.dh .big{font-size:28px;line-height:32px}
+@media (max-width:760px){.pane{padding:16px}.grid{gap:16px}.tile{padding:16px}.top input[type=search]{flex-basis:100%}}
 </style>
 </head>
 <body data-root="../">
 <script src="../assets/mm.js?v=70b54371"></script>
 <main class="wrap">
   <h1 class="pt">Sector strength</h1>
-  <p class="lead">Which industries and indices are leading the market right now. Each one gets an <b>RS Score</b> from 0 to 100: the share of all NSE stocks it is beating over the last 3 and 6 months. For the market's overall health (the safety light) see <a href="../market/">Market ›</a></p>
+  <p class="lead">Each industry and index is scored from 0 to 100: the share of NSE stocks it beat over 3 and 6 months</p>
 
   <div id="strip"></div>
 
   <div class="top">
-    <span class="seg" id="kind"><button data-k="industries" class="on">Industries</button><button data-k="indices">Indexes</button></span>
+    <span class="seg" id="kind"><button data-k="industries" class="on">Industries</button><button data-k="indices">Indices</button></span>
     <input type="search" id="q" placeholder="Search industries or @company">
     <span class="found" id="found"></span>
   </div>
   <div class="bar2">
-    <select id="grp" aria-label="Group" style="height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%"></select>
+    <select id="grp" aria-label="Group"></select>
     <span style="margin-left:auto;display:flex;gap:8px">
       <button class="btn2" id="fbtn">Filters</button>
       <button class="btn2" id="dbtn">Display</button>
@@ -126,13 +117,13 @@ table.st tr[data-k]:hover td{background:var(--soft)}
   <section class="panel" id="detail" hidden></section>
 
   <section class="pane help">
-    <b>How to read it.</b> The RS Score compares an industry or index (all its stocks, equal weight) with every NSE stock:
+    <b>How to read it</b><br> The RS Score compares an industry or index (all its stocks, equal weight) with every NSE stock:
     60% of the 3-month move plus 40% of the 6-month move. A score of 80 means it is beating 80% of stocks. The line shows the score each day.<br>
     <span class="dot" style="background:var(--s-out)"></span> <b>Outperforming</b> score 70 or more ·
     <span class="dot" style="background:var(--s-acc)"></span> <b>Accumulating</b> between 30 and 70 and rising over 2 weeks ·
     <span class="dot" style="background:var(--s-con)"></span> <b>Consolidating</b> between 30 and 70 and falling ·
     <span class="dot" style="background:var(--s-und)"></span> <b>Underperforming</b> 30 or less.
-    The small bar on each card counts its stocks in each status. <b>Above 50d</b> is the share of its stocks closing above their 50-day average; Industries use Yahoo's industry for each company, grouped under its NSE sector. Updated every evening after the market closes. Not investment advice.
+    <b>Above 50d</b> is the share of its stocks closing above their 50-day average. Industries use Yahoo's industry for each company, grouped under its NSE sector. Updated every evening after the market closes.
   </section>
 </main>
 
@@ -186,8 +177,6 @@ table.st tr[data-k]:hover td{background:var(--soft)}
     }
     return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${rs ? "RS Score" : "Price"} chart">${g}</svg>`;
   }
-  const mbar = x => { const t = STK.reduce((a, k) => a + (x[k] || 0), 0) || 1;
-    return `<span class="mb" title="${STK.map(k => `${x[k] || 0} ${ST[k][0].toLowerCase()}`).join(", ")}">${STK.filter(k => x[k]).map(k => `<i style="width:${(x[k] / t) * 100}%;background:${ST[k][1]}"></i>`).join("")}</span>`; };
   const scol = x => (ST[x.st] || [, "var(--muted)"])[1];
   const pill = st => st ? `<span class="pill"><span class="dot" style="background:${ST[st][1]}"></span>${ST[st][0]}</span>` : "";
   const sgn = v => v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(1);
@@ -227,10 +216,8 @@ table.st tr[data-k]:hover td{background:var(--soft)}
   }
   function topStrip() {
     const ar = S[state.kind].filter(x => x.s != null).sort((a, b) => b.s - a.s).slice(0, 12);
-    MM.strip($("strip"), "Strongest " + (state.kind === "indices" ? "indexes" : "industries") + " · RS Score", "As of " + (S.day || ""), ar.map(x => {
-      const v = x.sr.filter(q => q != null), n = 8, pts = Array.from({ length: n }, (_, i) => v[Math.max(0, v.length - 1 - (n - 1 - i) * 10)]);
-      const bars = `<svg viewBox="0 0 160 34" preserveAspectRatio="none" class="bars">${pts.map((q, i) => { const h = Math.max(2, q / 100 * 32); return `<rect x="${i * 20 + 1}" y="${34 - h}" width="17" height="${h}" rx="2"${i === n - 1 ? ' class="l"' : ""}/>`; }).join("")}</svg>`;
-      return { pct: x.s.toFixed(0), name: x.n, sub: x.m + " stocks", bars, lines: [["1 month", pct(x.c1m)], ["3 months", pct(x.c3m)]], click: () => { const t = document.querySelector(`tr[data-k="${CSS.escape(x.k)}"],[data-k="${CSS.escape(x.k)}"]`); t && t.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+    MM.strip($("strip"), "Strongest " + (state.kind === "indices" ? "indexes" : "industries") + " · RS Score", S.day ? "As of " + MM.fmtDate(S.day) : "", ar.map(x => {
+      return { pct: x.s.toFixed(0), name: x.n, sub: x.m + " stocks", lines: [["1 month", pct(x.c1m)], ["3 months", pct(x.c3m)]], click: () => { const t = document.querySelector(`tr[data-k="${CSS.escape(x.k)}"],[data-k="${CSS.escape(x.k)}"]`); t && t.scrollIntoView({ behavior: "smooth", block: "center" }); } };
     }));
   }
   function draw() {
@@ -239,16 +226,16 @@ table.st tr[data-k]:hover td{background:var(--soft)}
     $("found").textContent = `Found ${L.length} ${state.kind === "indices" ? "indexes" : "industries"}`;
     const na = nActive(); $("fbtn").innerHTML = `Filters${na ? ` <span class="n">${na}</span>` : ""}`; $("fbtn").classList.toggle("on", !!na);
     $("ddir").textContent = state.sort === "n" ? (state.dir > 0 ? "A to Z" : "Z to A") : (state.dir < 0 ? "High to low" : "Low to high");
-    if (!L.length) { $("list").innerHTML = '<div class="pane empty">Nothing matches these filters.</div>'; return; }
+    if (!L.length) { $("list").innerHTML = '<div class="pane empty">Nothing matches these filters</div>'; return; }
     if (state.lay === "tiles") {
       $("list").innerHTML = `<div class="grid">${L.map((x, i) => `<button class="tile ${state.sel === x.k ? "on" : ""}" data-k="${esc(x.k)}">
-        <span class="h"><span class="rk">#${i + 1}</span><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span><span class="mc">${x.m}</span>${mbar(x)}<span class="sc" style="color:${scol(x)}">${x.s.toFixed(1)}</span></span>
-        <span class="sub" style="display:block">${state.kind === "industries" ? esc(x.p) + " · " : ""}${ST[x.st] ? ST[x.st][0] : ""} · 1M change ${sgn(x.c1m)}${x.a50 != null ? ` · ${x.a50}% above 50d` : ""}</span>
+        <span class="h"><span class="rk">${i + 1}</span><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span><span class="sc" style="color:${scol(x)}">${x.s.toFixed(1)}</span></span>
+        <span class="sub" style="display:block">${state.kind === "industries" ? esc(x.p) + " · " : ""}${ST[x.st] ? ST[x.st][0] : ""} · ${x.m} stocks · ${sgn(x.c1m)} in 1 month</span>
         ${chart(x, 340, 150, false)}</button>`).join("")}</div>`;
     } else {
       $("list").innerHTML = `<section class="panel"><div class="tscroll"><table class="st"><thead><tr><th>#</th><th>${state.kind === "indices" ? "Index" : "Industry"}</th><th>RS Score</th><th>Status</th><th>1W</th><th>1M</th><th>3M</th><th>Above 50d</th><th>Members</th><th>Out</th><th>Under</th><th>Price 1M</th><th>Price 6M</th></tr></thead><tbody>
         ${L.map((x, i) => `<tr data-k="${esc(x.k)}"><td>${i + 1}</td><td><b>${esc(x.n)}</b>${state.kind === "industries" ? `<small>${esc(x.p)}</small>` : ""}</td>
-        <td style="color:${scol(x)};font-weight:700">${x.s.toFixed(1)}</td><td>${pill(x.st)}</td>
+        <td style="color:${scol(x)};font-weight:500">${x.s.toFixed(1)}</td><td>${pill(x.st)}</td>
         <td class="${cls(x.c1w)}">${sgn(x.c1w)}</td><td class="${cls(x.c1m)}">${sgn(x.c1m)}</td><td class="${cls(x.c3m)}">${sgn(x.c3m)}</td>
         <td>${x.a50 != null ? x.a50 + "%" : "–"}</td><td>${x.m}</td><td>${x.out}</td><td>${x.und}</td><td class="${cls(ret(x, 21))}">${pct(ret(x, 21))}</td><td class="${cls(ret(x, 126))}">${pct(ret(x, 126))}</td></tr>`).join("")}
         </tbody></table></div></section>`;
@@ -264,13 +251,13 @@ table.st tr[data-k]:hover td{background:var(--soft)}
     const el = $("detail");
     el.hidden = false;
     el.innerHTML = `<div class="dh"><h3>${esc(x.n)} ${pill(x.st)}</h3><div class="big" style="color:${scol(x)}">${x.s.toFixed(1)}<small>RS Score · ${x.m} stocks</small></div></div>
-      <div class="rets" style="display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0">${[["1W", x.c1w], ["1M", x.c1m], ["3M", x.c3m]].map(([t, v]) => `<span class="pill">Score change ${t} <b class="${cls(v)}">${sgn(v)}</b></span>`).join("")}
+      <div class="rets" style="display:flex;gap:8px 24px;flex-wrap:wrap;padding:12px 0 0">${[["1W", x.c1w], ["1M", x.c1m], ["3M", x.c3m]].map(([t, v]) => `<span class="pill">Score change ${t} <b class="${cls(v)}">${sgn(v)}</b></span>`).join("")}
         ${[["1M", 21], ["6M", 126], ["1Y", 250]].map(([t, n]) => `<span class="pill">Price ${t} <b class="${cls(ret(x, n))}">${pct(ret(x, n))}</b></span>`).join("")}</div>
       <div class="links">${x.a50 != null ? `<span class="pill">${x.a50}% of its stocks above the 50-day average</span>` : ""}</div>
       <div class="chartbox">${chart(x, 760, 240, true)}</div>
       <div class="tscroll"><table class="st"><thead><tr><th>#</th><th>Company</th><th>RS Score</th><th>Status</th><th>Price</th><th>Day</th><th>1 yr</th></tr></thead><tbody>
       ${mem.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${stockUrl(m.s)}" style="display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none">${logo(m.s, m.r.n, m.r.lg, "sm")}<b>${esc(m.r.n || m.s)}</b></a></td>
-        <td style="font-weight:700;color:${(ST[m.st] || [, "var(--muted)"])[1]}">${m.v != null ? m.v.toFixed(0) : "–"}</td><td>${pill(m.st)}</td>
+        <td style="font-weight:500;color:${(ST[m.st] || [, "var(--muted)"])[1]}">${m.v != null ? m.v.toFixed(0) : "–"}</td><td>${pill(m.st)}</td>
         <td>${m.r.p != null ? MM.inr(m.r.p) : "–"}</td><td class="${cls(m.r.c)}">${pct(m.r.c, 2)}</td><td class="${cls(m.r.r1y)}">${pct(m.r.r1y)}</td></tr>`).join("")}</tbody></table></div>`;
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }

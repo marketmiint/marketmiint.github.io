@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Results screener: sort every quarterly result | Market Mint</title><meta name="description" content="Sort and filter every NSE company&#x27;s latest quarterly results by grade, sales and profit growth, and share-price move.">
 <link rel="icon" href="../logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/nav.css"><link rel="stylesheet" href="../assets/mm.css">
 <style>
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
@@ -12,11 +12,11 @@
 .ctl select,.ctl input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .ctl input{flex:1 1 200px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:var(--card);color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button{font:inherit;font-size:13px;font-weight:500;border:0;background:var(--card);color:var(--muted);padding:8px 11px;cursor:pointer}
 .seg button.on{background:var(--soft);color:var(--ink)}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
-.sum span{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sum span{display:block;font-size:13px;color:var(--muted);font-weight:500}
 .sum b{font-size:21px;font-variant-numeric:tabular-nums}
 @media (max-width:720px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sec h2 .avg{font-variant-numeric:tabular-nums}
@@ -27,31 +27,31 @@
 .tile.L{grid-column:span 2;grid-row:span 2;font-size:13px}.tile.L b{font-size:14px}
 .tile.M{grid-column:span 2}
 .tile:hover{outline:2px solid var(--ink)}
-.legend2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted);margin:-4px 0 12px}
+.legend2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted);margin:-4px 0 12px}
 .legend2 i{display:block;width:160px;height:8px;border-radius:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:720px){.two{grid-template-columns:1fr}}
 .mini{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
 .mini:last-child{border-bottom:0}.mini:hover{background:var(--soft)}
-.mini .r{font-weight:700;font-variant-numeric:tabular-nums}
-.mini small{color:var(--muted);display:block;font-size:12px}
+.mini .r{font-weight:500;font-variant-numeric:tabular-nums}
+.mini small{color:var(--muted);display:block;font-size:13px}
 .tbl{overflow-x:auto}
 .tbl table th{cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
 .tbl table th.on{color:var(--ink)}
 .tbl td:first-child,.tbl th:first-child{position:sticky;left:0;background:var(--card);z-index:1;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 .tbl tr:hover td{background:var(--soft)}
-.tbl td a{text-decoration:none;font-weight:600}
+.tbl td a{text-decoration:none;font-weight:500}
 .tbl small{color:var(--muted);font-weight:500;margin-left:4px}
-.more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--mint-d);font:inherit;font-weight:700;padding:12px;cursor:pointer}
+.more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--mint-d);font:inherit;font-weight:500;padding:12px;cursor:pointer}
 dialog{border:0;padding:0;border-radius:18px;max-width:min(480px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(5,15,11,.6)}
 .mb{padding:16px}.mb h3{margin:0 0 2px;font-size:18px}
 .mrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px}
-.mrow span:first-child{color:var(--muted)}.mrow span:last-child{font-weight:600;text-align:right}
+.mrow span:first-child{color:var(--muted)}.mrow span:last-child{font-weight:500;text-align:right}
 .mact{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn{flex:1;text-align:center;text-decoration:none;font:inherit;font-weight:500;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn.p{background:var(--mint);color:#06281c;border-color:var(--mint)}
-.note2{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+.note2{font-size:13px;color:var(--muted);margin:-6px 0 14px}
 .more[hidden]{display:none}
 #iT td{white-space:nowrap}
 </style></head>
@@ -60,15 +60,15 @@ dialog::backdrop{background:rgba(5,15,11,.6)}
 <main class="wrap"><div id="vInst" hidden>
 <style>
 #vInst .ihead{margin:4px 0 14px}
-#vInst .ihead h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}
-#vInst .ihead p{margin:0;color:var(--muted);font-size:15px;max-width:720px}
+#vInst .ihead h1{margin:0 0 4px;font-size:26px}
+#vInst .ihead p{margin:0;color:var(--muted);font-size:14px;max-width:720px}
 #vInst .explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
-#vInst .explain div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--muted);line-height:1.45}
-#vInst .explain b{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14.5px;margin-bottom:3px}
+#vInst .explain div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.45}
+#vInst .explain b{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14px;margin-bottom:3px}
 #vInst .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-#vInst .big{background:var(--acc-soft);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;line-height:1.5}
+#vInst .big{background:var(--acc-soft);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14px;line-height:1.5}
 #vInst .big b{font-variant-numeric:tabular-nums}
-#vInst .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+#vInst .lbl{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 8px}
 #vInst .lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:0 0 16px}
 #vInst .lists button{font:inherit;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
 #vInst .lists button:hover{border-color:var(--mint-d)}
@@ -76,30 +76,30 @@ dialog::backdrop{background:rgba(5,15,11,.6)}
 #vInst .lists button b{display:flex;justify-content:space-between;gap:8px;font-size:14px}
 #vInst .lists button b span{color:var(--mint-d);font-variant-numeric:tabular-nums}
 #vInst .lists button.sell b span{color:var(--down)}
-#vInst .lists button small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.35}
+#vInst .lists button small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.35}
 #vInst .ctl2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 #vInst .ctl2 select,#vInst .ctl2 input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 #vInst .ctl2 input{flex:1 1 180px}
 #vInst .sz{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-#vInst .sz button{font:inherit;font-size:13px;font-weight:600;border:0;background:var(--card);color:var(--muted);padding:8px 11px;cursor:pointer}
+#vInst .sz button{font:inherit;font-size:13px;font-weight:500;border:0;background:var(--card);color:var(--muted);padding:8px 11px;cursor:pointer}
 #vInst .sz button.on{background:var(--soft);color:var(--ink)}
-#vInst .showing{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+#vInst .showing{font-size:13px;color:var(--muted);margin:0 0 10px}
 #vInst .showing b{color:var(--ink)}
 #iT{width:100%;border-collapse:collapse}
-#iT th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+#iT th{font-size:13px;color:var(--muted);font-weight:500;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
 #iT th:first-child,#iT td:first-child{text-align:left}
 #iT td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
 #iT tbody tr{cursor:pointer}#iT tbody tr:hover td{background:var(--soft)}
-#iT td a{font-weight:700;text-decoration:none;color:var(--ink)}
+#iT td a{font-weight:500;text-decoration:none;color:var(--ink)}
 #iT td.co{display:table-cell;white-space:normal;min-width:180px;max-width:260px}
 #vInst .iscroll{overflow-x:auto}
-#iT .sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
-#iT .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:700;font-size:13.5px}
+#iT .sub{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap}
+#iT .pill{display:inline-block;padding:3px 9px;border-radius:8px;font-weight:500;font-size:13px}
 #iT .pill.up{background:var(--acc-soft)}#iT .pill.down{background:rgba(208,52,44,.09)}
 #iT .pill.flat{color:var(--muted);background:var(--soft)}
-#iT .strk{font-weight:600;white-space:nowrap}
-#vInst .foot{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
-#vInst .say{font-size:14.5px;line-height:1.55;margin:4px 0 10px}
+#iT .strk{font-weight:500;white-space:nowrap}
+#vInst .foot{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+#vInst .say{font-size:14px;line-height:1.55;margin:4px 0 10px}
 #vInst .say p{margin:0 0 6px}
 @media (max-width:720px){
   #vInst .explain{grid-template-columns:1fr}
@@ -117,7 +117,7 @@ dialog::backdrop{background:rgba(5,15,11,.6)}
   #vInst .explain{gap:6px}
   #vInst .explain div{padding:9px 12px;font-size:13px}
   #vInst .explain b{font-size:14px;margin-bottom:1px}
-  #iT td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:2px}
+  #iT td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px}
   #iT tbody tr:hover td{background:transparent}
 }
 </style>
@@ -153,7 +153,7 @@ dialog::backdrop{background:rgba(5,15,11,.6)}
   <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
   <input id="q" type="search" placeholder="Find a company">
 </div>
-<p class="note2">Quarter growth comes from the NSE filing (Yahoo Finance for a few hours until it is in). Grade = growth only, never the share price: sales, operating profit and net profit vs the same quarter last year (counts double) and last quarter; a net loss is graded Loss. 3Y/5Y = yearly growth of the last 12 months' sales or profit vs 3 or 5 years ago, from NSE filings. Not investment advice.</p>
+<p class="note2">Quarter growth comes from the NSE filing (Yahoo Finance for a few hours until it is in). Grade = growth only, never the share price: sales, operating profit and net profit vs the same quarter last year (counts double) and last quarter; a net loss is graded Loss. 3Y/5Y = yearly growth of the last 12 months' sales or profit vs 3 or 5 years ago, from NSE filings.</p>
 <div class="panel"><div class="tbl"><table id="t"></table></div><button class="more" id="more" hidden>Show more</button></div>
 </div>
 <dialog id="dlg"><div class="mb" id="dlgB"></div></dialog>
@@ -164,7 +164,7 @@ const pc = (v, d=1) => v == null ? "–" : v > 999 ? ">+999%" : v < -999 ? "<−
 const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
 const crs = v => v == null ? "–" : v >= 100000 ? "₹" + (v/100000).toFixed(2) + " L Cr" : "₹" + Math.round(v).toLocaleString("en-IN") + " Cr";
 const capOf = m => m >= 100000 ? "Large" : m >= 30000 ? "Mid" : m >= 5000 ? "Small" : "Micro";
-const GR = {"Strong growth":["💎","#085c6e"],"Good growth":["🚀","#0a8f5a"],"Growing":["✅","#5cbf8a"],"Flat":["🟡","#d9a521"],"Falling":["🔻","#c43434"],"Loss":["🔴","#8c1c1c"]};
+const GR = {"Strong growth":["","#085c6e"],"Good growth":["","#0a8f5a"],"Growing":["","#5cbf8a"],"Flat":["","#d9a521"],"Falling":["","#c43434"],"Loss":["","#8c1c1c"]};
 const fmtDay = iso => new Date(iso + "T12:00:00+05:30").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
 let DATA = null, PAGES = new Set();
 const page = sym => MM.stockUrl(sym);
@@ -204,7 +204,9 @@ function liveSeason() {
     for (const r of S.rows) {
       if (r._p0 === undefined) { r._p0 = r.price; r._m0 = r.mcap; r._v0 = r.move; }
       const x = L.s[r.sym]; if (!x || !r._p0) continue;
-      const k = x[0] / r._p0;
+      // split or bonus today: NSE's day % is already adjusted but last evening's price is not, so when the two
+      // disagree on yesterday's close use the day % alone
+      const q = x[0] / (1 + (x[1] || 0) / 100) / r._p0, k = x[1] != null && Math.abs(q - 1) > 0.15 ? 1 + x[1] / 100 : x[0] / r._p0;
       r.price = x[0];
       if (r._m0 != null) r.mcap = r._m0 * k;
       if (r._v0 != null) r.move = ((1 + r._v0 / 100) * k - 1) * 100;
@@ -351,7 +353,7 @@ function ichart(r) {
   const yt = [lo, (lo + hi) / 2, hi].map(v => `<text x="${padL - 4}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="var(--muted)">${v.toFixed(0)}%</text><line x1="${padL}" x2="${w - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`).join("");
   const xt = [0, Math.floor((P.length - 1) / 2), P.length - 1].map(k => `<text x="${X(k)}" y="${h - 3}" font-size="10" text-anchor="${k === 0 ? "start" : k === P.length - 1 ? "end" : "middle"}" fill="var(--muted)">${qLab(Q[P[k]])}</text>`).join("");
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Foreign and Indian institutions' stake over time">${yt}${xt}${line(r.f, "var(--teal)")}${line(r.d, "var(--amber)")}</svg>
-    <div style="display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:2px 0 8px"><span><b style="color:var(--teal)">━</b> Foreign investors (FII)</span><span><b style="color:var(--amber)">━</b> Indian funds (DII)</span></div>`;
+    <div style="display:flex;gap:14px;font-size:13px;color:var(--muted);margin:2px 0 8px"><span><b style="color:var(--teal)">━</b> Foreign investors (FII)</span><span><b style="color:var(--amber)">━</b> Indian funds (DII)</span></div>`;
 }
 function ipop(r) {
   const Q = INST.q, last = r.pts.slice(-12).reverse();
@@ -367,7 +369,7 @@ function ipop(r) {
     </div>
     ${ichart(r)}
     <div class="tbl" style="max-height:220px;overflow:auto;margin-top:8px"><table><tr><th>Quarter</th><th>Foreign</th><th>Indian</th><th>Mutual funds</th><th>Change (F+I)</th></tr>${rows}</table></div>
-    <div style="font-size:12px;color:var(--muted);margin-top:6px">Data from ${qLab(r.from)} to ${qLab(r.latest)}, from NSE shareholding filings.</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">Data from ${qLab(r.from)} to ${qLab(r.latest)}, from NSE shareholding filings.</div>
     <div class="mact"><a class="btn p" href="${MM.stockUrl(r.sym)}">Company page</a><button class="btn" onclick="document.getElementById('dlg').close()">Close</button></div>`;
   $("#dlg").showModal();
 }
@@ -390,7 +392,7 @@ function draw() {
     rs.slice(0, st.shown).map(r => `<tr data-s="${esc(r.sym)}"><td>${MM.co(r.sym, r.name, 1, esc(r.sym), !!page(r.sym))}</td>
       <td>${fmtDay(r.day)}</td><td>${r.rating ? GR[r.rating][0] + " " + r.rating : "–"}</td>
       ${pcell(r.sales_yoy)}${pcell(r.op_yoy)}${pcell(r.pat_yoy)}${pcell(r.sales_qoq)}${pcell(r.pat_qoq)}${pcell(r.day1)}${pcell(r.move)}${pcell(r.sales_3y)}${pcell(r.pat_3y)}${pcell(r.sales_5y)}<td>${crs(r.mcap)}</td></tr>`).join("") +
-    (rs.length ? "" : `<tr><td colspan="14" class="empty">No companies match.</td></tr>`);
+    (rs.length ? "" : `<tr><td colspan="14" class="empty">No companies match. Clear the search or pick All sectors</td></tr>`);
   $("#more").hidden = rs.length <= st.shown;
   $("#more").textContent = `Show more (${rs.length - st.shown} left)`;
 }
@@ -419,4 +421,27 @@ function showView(v) {
 }
 showView(new URLSearchParams(location.search).get("v") === "inst" ? "inst" : "results");
 </script>
-</main></body></html>
+</main><style>
+.tool,.ctl,.ctl2{gap:12px!important}
+.ctl select,.ctl input,#vInst .ctl2 select,#vInst .ctl2 input{height:36px;border-radius:8px;box-sizing:border-box;padding:0 12px}
+.seg,#vInst .sz{border-radius:8px}.seg button,#vInst .sz button{font-weight:500}
+.sum{gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px}
+.sum div{border:0;border-right:1px solid var(--line);border-radius:0;padding:16px 24px}.sum div:last-child{border-right:0}
+.sum span,#vInst .lbl{font-size:13px;font-weight:400;text-transform:none;letter-spacing:0}
+.sum b{font-size:24px;font-weight:500}
+.panel.sec,.two .panel,.tbl{border-radius:16px}
+.mini{padding:12px 20px}.mini .r,.mini small{font-weight:500;font-size:13px}.mini .r{font-size:14px}
+.more{font-weight:500}
+.tbl td a,.tbl small{font-weight:500}.tbl td:first-child,.tbl th:first-child{max-width:240px;white-space:normal}
+dialog{border-radius:16px}dialog::backdrop{background:rgba(0,0,0,.4)}
+.mb{padding:24px}.btn{font-weight:500;border-radius:8px}.btn.p{background:var(--mint-d);color:var(--on-acc);border-color:var(--mint-d)}
+.note2{font-size:13px}
+.tile{font-size:11px}
+#vInst .ihead h1{font-size:34px;font-weight:500;letter-spacing:0}
+#vInst .explain{gap:24px}#vInst .explain div{background:none;border:0;padding:0;font-size:14px}#vInst .explain b{font-weight:500}
+#vInst .big{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px}
+#vInst .lists button{border-width:1px;border-radius:12px;padding:12px 16px}#vInst .lists button b{font-weight:500}
+#iT .pill{background:none!important;padding:0!important;border:0!important;border-radius:0!important;font-size:13px;font-weight:500}
+@media (max-width:720px){.sum div:nth-child(2){border-right:0}.sum div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+</body></html>

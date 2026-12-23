@@ -2,146 +2,157 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>if(/[?&]fbclid=/.test(location.search))location.replace("join/"+location.search)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Market Mint | Scan any NSE stock</title>
-<meta name="description" content="Scan any NSE stock: price, results since 2019, key numbers, shareholding and order wins. Plus live earnings, order wins and indices.">
+<title>Market Mint</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/nav.css?v=d74b52f0">
 <link rel="stylesheet" href="assets/mm.css?v=4124c663">
 <style>
-.lay{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
-@media (max-width:960px){
-  .lay{display:flex;flex-direction:column;gap:0}.lay>div{display:contents}.lay>div>section{width:100%;min-width:0;box-sizing:border-box}
-  #findp{order:1}#moodp{order:2}#wlp{order:3}#movp{order:4}#bigp{order:5}#resp{order:6}#calp{order:7}#ordp{order:8}#idxp{order:9}
-}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px 14px}
-@media (max-width:640px){.big{grid-template-columns:minmax(0,1fr)}}
-.big a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;min-width:0}
-.big a:hover{border-color:var(--mint-d);background:var(--acc-soft)}
-.big .t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;min-width:0}
-.big .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.big .pr{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--up);line-height:1.1}.big .pr small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
-.big .s{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.find{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin-bottom:16px}
-.find h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
-.find p{margin:0 0 14px;color:var(--muted);font-size:14px}
-.find label{display:block;position:relative}
-.find input{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 16px 0 46px;font:inherit;font-size:16px;outline:none}
-.find input:focus{background:var(--card);border-color:var(--mint-d);box-shadow:0 0 0 3px var(--acc-soft)}
-.find svg{position:absolute;left:16px;top:16px;color:var(--muted)}
-.try{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
-.try a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;background:var(--card)}
-.try a:hover{border-color:var(--mint-d)}
-.rank a{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);text-decoration:none}
-.rank a:hover{background:var(--soft)}
-.rank .no{width:30px;font-size:34px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.3px #c9d3e3;text-align:center;font-variant-numeric:tabular-nums}
-.rank .co{flex:1}
-.rank .rt{text-align:right;white-space:nowrap}
-.rank .rt b{display:block;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.rank .rt span{font-size:13px;font-weight:600}
-.tri{font-size:10px;margin-right:3px}
-.ev{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,var(--soft),var(--card));border-radius:12px;padding:16px;margin:12px 14px;text-decoration:none}
-.ev small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
-.ev b{font-size:30px;letter-spacing:-.02em}.ev b span{font-size:15px;font-weight:500;margin-left:6px}
-.ev p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
-.stack{display:flex}.stack .mmlogo{width:44px;height:44px;border-radius:12px;margin-left:-12px;box-shadow:0 4px 12px rgba(15,23,42,.12);border:2px solid var(--card)}
-.mood{padding:14px 18px}
-.mood .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:10px 0 6px;background:var(--soft)}
-.mood .bar i{display:block;height:100%}
-.mood .lg{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-.idxrow{display:grid;grid-template-columns:minmax(0,1.6fr) 74px 74px;gap:10px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px}
-.idxrow:hover{background:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px 48px;align-items:end;padding:32px 0 0}
+.hero h1{font-size:44px;line-height:48px;margin:0}
+.hero .lead{font-size:17px;line-height:26px;margin:12px 0 0}
+.big-s{position:relative;display:block}
+.big-s svg{position:absolute;left:18px;top:17px;color:var(--muted);pointer-events:none}
+.big-s input[type=search]{width:100%;height:52px;border-radius:12px;padding:0 16px 0 46px;font-size:16px}
+.pop{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:12px;font-size:13px;line-height:20px;color:var(--muted)}
+.pop a{color:var(--muted);text-decoration:none}.pop a:hover{color:var(--mint-d)}
+.dots{position:relative;margin:24px 0 40px;min-height:250px}
+.dots svg{display:block;width:100%;overflow:visible}
+.dots text{font:400 13px Figtree,system-ui,sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
+.dots .sd{font-size:15px;font-weight:500}.dots .sd.u{fill:var(--up)}.dots .sd.d{fill:var(--down)}
+.dots circle{cursor:pointer}.dots .u{fill:var(--dot-up)}.dots .d{fill:var(--dot-dn)}.dots .z{fill:var(--dot-z)}
+.dots .on{stroke:var(--ink);stroke-width:2}
+.dtip{position:absolute;z-index:5;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:0 4px 16px rgba(0,0,0,.08);font-size:14px;line-height:20px;text-decoration:none;white-space:nowrap;pointer-events:none;max-width:260px}
+.dtip b{display:block;overflow:hidden;text-overflow:ellipsis}.dtip.tap{pointer-events:auto}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:24px}
+.g3 .panel{margin:0;display:flex;flex-direction:column}.g3 .w{grid-column:span 2}.g3 .full{grid-column:1/-1}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:12px}
+#movp .ctl .seg2{margin-right:auto}
+.rowlist a{min-height:56px;padding:7px 0}.rowlist>:first-child{border-top:1px solid var(--line)}
+.rowlist .state{padding:16px 0}
+#movers .rt{display:grid;grid-template-columns:104px 132px;align-items:center}#movers .rt b,#movers .rt span{font-size:15px;line-height:20px;font-weight:400}
+#movp .pager{margin-top:auto}
+.idxrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 60px;gap:8px;align-items:center;min-height:44px;border-top:1px solid var(--line);text-decoration:none}
+a.idxrow:hover>:first-child{color:var(--mint-d)}
 .idxrow .r{text-align:right;font-variant-numeric:tabular-nums}
-.idxhead{font-size:12px;color:var(--muted);font-weight:600;background:var(--soft)}
-.idxhead:hover{background:var(--soft)}
-@media (max-width:560px){.idxrow{grid-template-columns:minmax(0,1.4fr) 70px 70px}}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ctl select{height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;font:inherit;font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 14px}
-.tiles a{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-weight:600;font-size:14px}
-.tiles a:hover{border-color:var(--mint-d);background:var(--acc-soft)}
+.idxhead{font-size:13px;color:var(--muted);border:0;min-height:28px}
+#wl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 24px;border-top:1px solid var(--line);padding:12px 0 16px}
+#wl .state{grid-column:1/-1;padding:4px 0}
+#wl a{text-decoration:none;min-width:0}#wl a:hover b{color:var(--mint-d)}
+#wl .sp{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}
+.ob{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:20px;align-items:center;min-height:64px;border-top:1px solid var(--line);text-decoration:none}
+.ob:hover .co b{color:var(--mint-d)}
+.ob .br{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ob .br i{height:12px;border-radius:3px;background:var(--mint);min-width:4px}
+#res .rt{display:grid;grid-template-columns:120px 120px 108px;align-items:center}#res .rt .pill{font-size:14px;font-weight:400}#res .rt span{font-size:14px}
+.note{margin:0 0 12px;padding:0;border:0;font-size:13px;line-height:20px;color:var(--muted)}
+@media (max-width:1100px){.hero h1{font-size:36px;line-height:40px}.hero{grid-template-columns:minmax(0,1fr) 320px}#res .rt{grid-template-columns:108px 108px 100px}}
+@media (max-width:1000px){.g3 .panel{grid-column:1/-1}#wl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .hero{display:block;padding-top:16px}.hero h1{font-size:32px;line-height:36px}.hero .lead{font-size:16px;line-height:24px}.hero>:last-child{margin-top:20px}
+  .dots{margin:20px 0 32px;min-height:200px}.g3{gap:16px}
+  #movp .ctl .seg2{flex:1 0 100%}.ctl select{flex:1 1 128px;min-width:0}
+  #movers .rt{display:block}#movers .rt span{font-size:14px}
+  #res .rt{display:block}#res .rt .sx{display:none}#res .rt>*{display:block;text-align:right}#res .rt .sx{display:none}.pop a:last-child{display:none}
+  #wl{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+  #wl a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-top:1px solid var(--line)}#wl a:first-child{border:0}
+  #wl .sp{display:block;margin:0;text-align:right;white-space:nowrap}#wl .sp span{display:block}
+  .ob{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0}.ob .br{grid-column:1/-1;grid-row:2}
+}
 </style>
 </head>
 <body data-root="./">
 <script src="assets/mm.js?v=70b54371"></script>
 <main class="wrap">
-<div class="lay">
-  <div>
-    <section class="find" id="findp">
-      <h1>Scan any NSE stock</h1>
-      <p>Price, results since 2019, key numbers, shareholding and order wins for about 2,800 companies. Use the search at the top, or start here:</p>
-      <div class="try" id="try">Popular:</div>
-    </section>
+<div class="hero">
+  <div><h1 id="hl">The market today</h1><p class="lead" id="ld">Loading the latest prices</p></div>
+  <div><label class="big-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hsq" placeholder="Search any NSE stock" autocomplete="off" aria-label="Search any NSE stock"></label>
+    <div class="pop"><span>Popular</span><a href="s/?RELIANCE">RELIANCE</a><a href="s/?HAL">HAL</a><a href="s/?BEL">BEL</a><a href="s/?TCS">TCS</a><a href="s/?RVNL">RVNL</a><a href="s/?HDFCBANK">HDFCBANK</a></div></div>
+</div>
+<div class="dots" id="dots"></div>
 
-    <section class="panel" id="movp">
-      <h2><span>Top movers</span>
-        <span class="ctl"><select id="uni" aria-label="Universe"></select>
-          <select id="hcap" aria-label="Size"><option value="">All sizes</option><option>Large</option><option>Mid</option><option>Small</option><option>Micro</option></select>
-          <span class="seg2" id="mv"><button data-k="g" class="on">Gainers</button><button data-k="l">Losers</button><button data-k="h">Near high</button></span></span></h2>
-      <div class="rank" id="movers"></div>
-      <div class="pager"><span id="pg"></span><span><button id="pv" aria-label="Previous">‹</button> <button id="nx" aria-label="Next">›</button></span></div>
-    </section>
-
-    <section class="panel" id="bigp" hidden>
-      <h2><span>Big order wins this week</span><small class="muted" style="font-weight:500">by size vs yearly revenue</small></h2>
-      <div class="big" id="big"></div>
-    </section>
-
-    <section class="panel" id="idxp">
-      <h2><span>Indices</span><span class="ctl"><span class="seg2" id="ig"><button data-g="Broad" class="on">Broad</button><button data-g="Sector">Sector</button><button data-g="Theme">Theme</button></span><a href="market/#indices">All 40 →</a></span></h2>
-      <div class="idxrow idxhead"><span>Index</span><span class="r">1D</span><span class="r">1Y</span></div>
-      <div id="idx"></div>
-    </section>
-
-  </div>
-
-  <div>
-    <section class="panel" id="calp">
-      <h2><span>Results calendar</span><a href="earnings/?v=upcoming">Calendar →</a></h2>
-      <a class="ev" href="earnings/?v=upcoming"><span><small>📅 Results lined up</small><b id="nup">–<span>results</span></b><p id="ndone"></p></span><span class="stack" id="upl"></span></a>
-    </section>
-
-    <section class="panel" id="wlp" hidden>
-      <h2><span>My watchlist</span><small class="muted" style="font-weight:500">saved on this device</small></h2>
-      <div class="rowlist" id="wl"></div>
-    </section>
-
-    <section class="panel" id="moodp" hidden>
-      <h2><span>Market mood</span><a href="market/">Market →</a></h2>
-      <div class="mood" id="mood"></div>
-    </section>
-
-    <section class="panel" id="resp">
-      <h2><span>Latest results</span><a href="earnings/">All results →</a></h2>
-      <div class="rowlist" id="res"></div>
-    </section>
-
-    <section class="panel" id="ordp">
-      <h2><span>Latest order wins</span><a href="orders/">All orders →</a></h2>
-      <div class="rowlist" id="ord"></div>
-    </section>
-
-  </div>
+<div class="g3">
+  <section class="panel w" id="movp">
+    <h2>Top movers</h2>
+    <div class="ctl"><span class="seg2" id="mv"><button data-k="g" class="on">Rising</button><button data-k="l">Falling</button><button data-k="h">Near high</button></span>
+      <select id="uni" aria-label="Which shares"></select>
+      <select id="hcap" aria-label="Company size"><option value="">All sizes</option><option>Large</option><option>Mid</option><option>Small</option><option>Micro</option></select></div>
+    <div class="rowlist" id="movers"><div class="state" data-k="wait">Loading</div></div>
+    <div class="pager"><span id="pg"></span><span><button id="pv" aria-label="Previous">‹</button> <button id="nx" aria-label="Next">›</button></span></div>
+  </section>
+  <section class="panel" id="idxp">
+    <h2><span>Indices</span><a href="market/#indices" id="ixall">All indices</a></h2>
+    <div class="ctl"><span class="seg2" id="ig"><button data-g="Broad" class="on">Broad</button><button data-g="Sector">Sector</button><button data-g="Theme">Theme</button></span></div>
+    <div class="idxrow idxhead"><span>Index</span><span class="r">Level</span><span class="r">1 day</span><span class="r">1 year</span></div>
+    <div id="idx"><div class="state" data-k="wait">Loading</div></div>
+  </section>
+  <section class="panel full" id="wlp"><h2><span>My watchlist</span></h2><div id="wl"></div></section>
+  <section class="panel w" id="bigp"><h2><span>Big orders this week, as a share of yearly revenue</span><a href="orders/">All orders</a></h2><div id="big"><div class="state" data-k="wait">Loading</div></div></section>
+  <section class="panel" id="calp"><h2><span>Results due</span><a href="earnings/?v=upcoming">Calendar</a></h2><p class="note" id="ndone"></p><div class="rowlist" id="upl"><div class="state" data-k="wait">Loading</div></div></section>
+  <section class="panel w" id="resp"><h2><span>Latest results</span><a href="earnings/">All results</a></h2><div class="rowlist" id="res"><div class="state" data-k="wait">Loading</div></div></section>
+  <section class="panel" id="ordp"><h2><span>Latest order wins</span><a href="orders/">All orders</a></h2><div class="rowlist" id="ord"><div class="state" data-k="wait">Loading</div></div></section>
 </div>
 </main>
 
 <script>
 (async () => {
   const { esc, inr, crs, pct, cls, stockUrl, fmtDate, fmtShort, TABS, svg, logo, co } = MM;
-  const empty = '<div class="empty">Nothing yet.</div>';
-  const chg = v => `<span class="${cls(v)}"><span class="tri">${v > 0 ? "▲" : v < 0 ? "▼" : ""}</span>${v == null ? "–" : Math.abs(v).toFixed(2) + "%"}</span>`;
+  const $ = id => document.getElementById(id);
+  MM.attachSearch($("hsq"));
+  const say = (b, t = "") => `<div class="state"><b>${b}</b>${t}</div>`;
+  const empty = say("Nothing here yet"), fail = say("Could not load this", "Check the internet connection, then reload the page");
+  const chg = v => `<span class="${cls(v)}">${v == null ? '<span title="No price for this day yet">–</span>' : pct(v, 2)}</span>`;
 
-  const [d, ix, er, od] = await Promise.all([MM.index(), MM.getJSON("indices.json").catch(() => null),
+  const [d, ix, er, od] = await Promise.all([MM.index().catch(() => null), MM.getJSON("indices.json").catch(() => null),
     MM.getJSON("earnings.json").catch(() => null), MM.getJSON("orders.json").catch(() => null)]);
+  if (!d || !d.list || !d.list.length) {
+    $("ld").textContent = "The price list did not load. Check the internet connection, then reload the page.";
+    ["movers", "idx", "res", "ord", "upl", "big", "wl"].forEach(k => $(k).innerHTML = fail); $("dots").hidden = true;
+    return;
+  }
   const by = d.by;
 
-  // popular chips
-  document.getElementById("try").innerHTML += ["RELIANCE", "HAL", "BEL", "TCS", "RVNL", "HDFCBANK"].filter(s => by[s])
-    .map(s => `<a href="${stockUrl(s)}">${logo(s, by[s].n, by[s].lg, "sm")}${s}</a>`).join("");
+  // ---- headline and the dot chart: every share above ₹500 Cr is one dot, placed by its move that day
+  const n0 = v => Math.round(v).toLocaleString("en-IN");
+  let DL = [];
+  function drawHead() {
+    DL = d.list.filter(r => (r.m || 0) >= 500 && r.c != null);
+    const up = DL.filter(r => r.c > 0).length, dn = DL.filter(r => r.c < 0).length, lv = MM.liveInfo(), day = lv ? lv.day : d.day, now = !!(lv && lv.open);
+    const F = [n0(dn), now ? "are falling" : "fell"], R = [n0(up), now ? "are rising" : "rose"], [x, y] = dn >= up ? [F, R] : [R, F];
+    $("hl").textContent = DL.length ? `${x[0]} shares ${x[1]}, ${y[0]} ${y[1]}` : "No prices yet";
+    $("ld").textContent = `Each dot is one NSE company above ₹500 Cr, placed by how far its price ${now ? "has moved today" : "moved on " + new Date(day + "T12:00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}`;
+    drawDots(up, dn);
+  }
+  function drawDots(up, dn) {
+    const el = $("dots"), w = el.clientWidth; if (!w || !DL.length) return;
+    const ph = w < 700, step = ph ? .5 : .3, mx = ph ? 4 : 6, nb = Math.round(2 * mx / step) + 1, bw = w / nb, mid = (nb - 1) / 2, bins = Array.from({ length: nb }, () => []);
+    DL.forEach((q, i) => bins[Math.max(0, Math.min(nb - 1, Math.round(q.c / step) + mid))].push(i));
+    const most = Math.max(...bins.map(b => b.length)); let per = ph ? 3 : 4, s, h;
+    for (;; per++) { s = Math.min(bw - (ph ? 1 : 3), per * (ph ? 5.4 : 6.6)) / per; h = Math.ceil(most / per) * s + 8; if (h <= (ph ? 300 : 380) || per > 8) break; }   // quiet days pile up near 0%: more dots per row keeps the chart short
+    const r = s / 2 - .35;
+    let g = "";
+    bins.forEach((b, k) => b.sort((x, y) => DL[x].c - DL[y].c).forEach((i, j) => { const c = DL[i].c;
+      g += `<circle class="${c > 0 ? "u" : c < 0 ? "d" : "z"}" data-i="${i}" cx="${(k * bw + (bw - per * s) / 2 + (j % per + .5) * s).toFixed(1)}" cy="${(h - 4 - (Math.floor(j / per) + .5) * s).toFixed(1)}" r="${r.toFixed(2)}"/>`; }));
+    for (let v = -mx; v <= mx; v += 2) { const e = Math.abs(v) === mx;
+      g += `<text x="${v === -mx ? 0 : v === mx ? w : (v / step + mid + .5) * bw}" y="${h + 20}" text-anchor="${v === -mx ? "start" : v === mx ? "end" : "middle"}">${e && ph ? (v < 0 ? "≤ " : "≥ ") : ""}${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}%${e && !ph ? (v < 0 ? " or worse" : " or better") : ""}</text>`; }
+    if (!ph) g += `<text class="sd d" x="0" y="${h * .42}">${n0(dn)} fell</text><text class="sd u" x="${w}" y="${h * .42}" text-anchor="end">${n0(up)} rose</text>`;
+    el.innerHTML = `<svg height="${h + 28}" viewBox="0 0 ${w} ${h + 28}" role="img" aria-label="${n0(dn)} shares fell and ${n0(up)} rose">${g}<line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="var(--line)"/></svg><a class="dtip" hidden></a>`;
+    const svgE = el.firstChild, tip = el.lastChild; let cur = null;
+    const pick = (ev, tap) => { const c = ev.target.closest("circle"); if (!c) { if (tap && !ev.target.closest(".dtip")) hide(); return; }
+      if (cur) cur.classList.remove("on"); cur = c; c.classList.add("on"); const q = DL[c.dataset.i];
+      tip.innerHTML = `<b>${esc(q.n || q.s)}</b>${inr(q.p)} ${chg(q.c)}${tap ? ' <span class="muted">Open ›</span>' : ""}`; tip.href = stockUrl(q.s); tip.classList.toggle("tap", tap); tip.hidden = false;
+      const x = +c.getAttribute("cx"), y = +c.getAttribute("cy"); tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, x - tip.offsetWidth / 2)) + "px"; tip.style.top = (y - tip.offsetHeight - 12) + "px"; };
+    const hide = () => { tip.hidden = true; if (cur) cur.classList.remove("on"); cur = null; };
+    svgE.onpointermove = ev => { if (ev.pointerType === "mouse") pick(ev, false); };
+    svgE.onpointerleave = ev => { if (ev.pointerType === "mouse") hide(); };
+    let touch = false; svgE.onpointerdown = ev => { touch = ev.pointerType !== "mouse"; };
+    svgE.onclick = ev => { if (touch) return pick(ev, true); const c = ev.target.closest("circle"); if (c) location.href = stockUrl(DL[c.dataset.i].s); };
+  }
+  drawHead();
+  let rz, rw = innerWidth; addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(drawHead, 150); });
 
   // ---- top movers with universe + pages of 5
   const unis = [["all", "All NSE (₹500 Cr+)"]].concat(ix ? ix.indices.filter(x => x.group === "Broad").map(x => [x.id, x.name]) : []);
@@ -162,9 +173,8 @@
     const rs = moverRows(), per = 5, pages = Math.max(1, Math.ceil(Math.min(rs.length, 50) / per));
     st.page = Math.min(st.page, pages - 1);
     const part = rs.slice(st.page * per, st.page * per + per);
-    document.getElementById("movers").innerHTML = part.map((r, i) => `<a href="${stockUrl(r.s)}"><span class="no">${st.page * per + i + 1}</span>
-        ${co(r.s, r.n, r.lg, esc(r.s) + " · " + crs(r.m), false)}
-        <span class="rt">${`<b>${inr(r.p)}</b>${st.k === "h" ? `<span class="muted">${r.fh > -0.05 ? "at 52w high" : pct(r.fh) + " off high"}</span>` : chg(r.c)}`}</span></a>`).join("") || empty;
+    document.getElementById("movers").innerHTML = part.map(r => `<a href="${stockUrl(r.s)}">${co(r.s, r.n, r.lg, esc(r.s) + " · " + crs(r.m), false)}
+        <span class="rt">${`<b>${inr(r.p)}</b>${st.k === "h" ? `<span class="muted">${r.fh > -0.05 ? "At 52-week high" : Math.abs(r.fh).toFixed(1) + "% below high"}</span>` : chg(r.c)}`}</span></a>`).join("") || say("No shares match", "Try All sizes or another list");
     document.getElementById("pg").textContent = `Page ${st.page + 1} of ${pages}`;
     document.getElementById("pv").disabled = st.page === 0;
     document.getElementById("nx").disabled = st.page >= pages - 1;
@@ -178,27 +188,15 @@
 
   // ---- indices
   function drawIdx(g) {
-    if (!ix) { document.getElementById("idx").innerHTML = empty; return; }
-    document.getElementById("idx").innerHTML = ix.indices.filter(x => x.group === g || (g === "Theme" && x.group === "Strategy")).slice(0, 5).map(x => {
+    if (!ix) { $("idx").innerHTML = fail; return; }
+    document.getElementById("idx").innerHTML = ix.indices.filter(x => x.group === g || (g === "Theme" && x.group === "Strategy")).slice(0, 7).map(x => {
       const o = x.official;
-      return `<a class="idxrow" href="market/?i=${x.id}#indices"><span><b style="font-weight:600">${esc(x.name)}</b><small class="muted" style="display:block;font-size:12px">${x.n} stocks</small></span>
-        <span class="r">${chg(o ? o.chg : x.r["1D"])}</span><span class="r ${cls(x.r["1Y"])}">${pct(x.r["1Y"])}</span></a>`;
+      return `<a class="idxrow" href="market/?i=${x.id}#indices"><span><span title="${x.n} shares">${esc(x.name)}</span></span>
+        <span class="r">${o && o.close ? n0(o.close) : '<span title="NSE gives no level for this index">–</span>'}</span><span class="r">${chg(o ? o.chg : x.r["1D"])}</span><span class="r ${cls(x.r["1Y"])}">${pct(x.r["1Y"])}</span></a>`;
     }).join("");
   }
   document.getElementById("ig").onclick = e => { const b = e.target.closest("button"); if (!b) return; document.querySelectorAll("#ig button").forEach(x => x.classList.toggle("on", x === b)); drawIdx(b.dataset.g); };
   drawIdx("Broad");
-
-  // ---- market mood
-  const m = d.market || {};
-  if (m.light) {
-    const word = { green: "Green · strong market", amber: "Amber · mixed, be choosy", red: "Red · weak, protect capital" }[m.light];
-    const tot = (m.adv || 0) + (m.dec || 0) || 1;
-    document.getElementById("moodp").hidden = false;
-    document.getElementById("mood").innerHTML = `<span class="light l-${m.light}"><i></i>${word}</span>
-      <div class="bar"><i style="width:${(m.adv || 0) / tot * 100}%;background:var(--up)"></i><i style="width:${(m.dec || 0) / tot * 100}%;background:var(--down)"></i></div>
-      <div class="lg"><span><b class="up">${m.adv ?? "–"}</b> rising</span><span>52w highs ${m.highs ?? "–"} · lows ${m.lows ?? "–"}</span><span><b class="down">${m.dec ?? "–"}</b> falling</span></div>
-      ${d.day ? `<div class="muted" style="font-size:12px;margin-top:6px">Close of ${fmtDate(d.day)}</div>` : ""}`;
-  }
 
   // ---- earnings: the fresh results list (data/season.json, same as the Earnings page) with NSE numbers from earnings.json
   const [sj, dash] = await Promise.all([fetch("data/season.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -215,12 +213,13 @@
   if (er) {
     const cur = er.seasons[0] || { rows: [] };
     const up = er.upcoming || [];
-    document.getElementById("nup").innerHTML = `${up.length}<span>${up.length === 1 ? "result" : "results"}</span>`;
-    document.getElementById("ndone").textContent = `${cur.rows.length.toLocaleString("en-IN")} declared in ${cur.label || "this season"}`;
-    document.getElementById("upl").innerHTML = up.slice(0, 3).map(u => logo(u.s, u.n, u.lg)).join("");
-    document.getElementById("res").innerHTML = cur.rows.filter(r => r.sy != null || r.py != null).slice(0, 6).map(r => `<a href="${stockUrl(r.s)}">${co(r.s, r.n, r.lg, [r.sy != null ? `Sales ${pct(r.sy)}${r.sy > 300 ? " (small base)" : ""}` : "", r.py != null ? `Profit ${pct(r.py)}${r.py > 300 ? " (small base)" : ""}` : ""].filter(Boolean).join(" · "), false)}
-      <span class="rt">${MM.rtPill(r.rt)}<span class="muted" style="display:block;font-weight:500;margin-top:3px">${fmtShort(r.d)}</span></span></a>`).join("") || empty;
+    $("ndone").textContent = `${up.length ? n0(up.length) + (up.length === 1 ? " company has" : " companies have") + " a results date" : "No results dates announced yet"}, ${n0(cur.rows.length)} already out for ${cur.label || "this season"}`;
+    $("upl").innerHTML = up.slice(0, 5).map(u => `<a href="${stockUrl(u.s)}">${co(u.s, u.n, u.lg, esc(u.s), false)}<span class="rt"><span class="muted">${fmtShort(u.d)}</span></span></a>`).join("") || empty;
+    const gr = (k, v) => v == null ? `<span class="muted sx" title="${k} growth not worked out yet">–</span>` : `<span class="muted${k === "Profit" ? " sx" : ""}"${v > 300 ? ' title="Last year was very small, so the percentage looks huge"' : ""}>${k} ${pct(v)}</span>`;
+    $("res").innerHTML = cur.rows.filter(r => r.sy != null || r.py != null).slice(0, 5).map(r => `<a href="${stockUrl(r.s)}">${co(r.s, r.n, r.lg, esc((by[r.s] || {}).i || r.s) + " · " + fmtShort(r.d), false)}
+      <span class="rt">${gr("Sales", r.sy)}${gr("Profit", r.py)}${MM.rtPill(r.rt)}</span></a>`).join("") || empty;
   }
+  else $("res").innerHTML = $("upl").innerHTML = fail;
   // ---- orders
   // who the order is from: named customer, else what the work is, else "Customer not named"
   const shortTxt = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).replace(/[\s,;.-]+\S*$/, "") + "…" : t; };
@@ -231,32 +230,29 @@
     return /withheld|confidential|non-?disclosure|not disclosed|undisclosed/i.test(c) ? "Customer not named" : "";
   };
   if (od) {
-    document.getElementById("ord").innerHTML = od.orders.slice(0, 6).map(o => `<a href="${stockUrl(o.s)}">${co(o.s, o.n, o.lg, esc(who(o)), false)}
-      <span class="rt"><b class="${o.st === "cancelled" ? "cxv" : ""}">${crs(o.v)}</b>${MM.ost(o)}<span class="muted">${[fmtShort(o.d), o.pr != null ? o.pr + "% of rev." : ""].filter(Boolean).join(" · ")}</span></span></a>`).join("") || empty;
+    document.getElementById("ord").innerHTML = od.orders.slice(0, 5).map(o => `<a href="${stockUrl(o.s)}">${co(o.s, o.n, o.lg, esc(who(o)), false)}
+      <span class="rt"><b class="${o.st === "cancelled" ? "cxv" : ""}">${crs(o.v)}</b>${MM.ost(o)}<span class="muted">${[fmtShort(o.d), o.pr != null ? (o.pr >= 10 ? Math.round(o.pr) : o.pr.toFixed(1)) + "% of sales" : ""].filter(Boolean).join(" · ")}</span></span></a>`).join("") || empty;
     const wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10), seen = new Set();
     const big = od.orders.filter(o => o.st !== "cancelled" && (o.d || "") >= wk && o.pr != null && o.pr >= 5).sort((a, b) => b.pr - a.pr)
-      .filter(o => !seen.has(o.s) && seen.add(o.s)).slice(0, 3);
-    if (big.length) {
-      document.getElementById("bigp").hidden = false;
-      document.getElementById("big").innerHTML = big.map(o => `<a href="${stockUrl(o.s)}"><span class="t">${logo(o.s, o.n, o.lg, "sm")}<span>${esc(o.n || o.s)}</span></span>
-        <span class="pr">${o.pr >= 10 ? Math.round(o.pr) : o.pr.toFixed(1)}%<small>of yearly revenue</small></span>
-        <span class="s">${crs(o.v)} · ${fmtShort(o.d)}${who(o) ? " · " + esc(who(o)) : ""}</span></a>`).join("");
-    }
+      .filter(o => !seen.has(o.s) && seen.add(o.s)).slice(0, 5);
+    const mxp = big.length ? big[0].pr : 1, ps = v => (v >= 10 ? Math.round(v) : v.toFixed(1)) + "%";
+    $("big").innerHTML = big.map(o => `<a class="ob" href="${stockUrl(o.s)}" title="${esc(who(o))}">${co(o.s, o.n, o.lg, fmtDate(o.d), false)}<span class="br"><i style="width:${Math.max(1, o.pr / mxp * 80)}%"></i>${ps(o.pr)}</span><span class="num">${crs(o.v)}</span></a>`).join("")
+      || say("No big orders this week", "Orders worth 5% or more of a company’s yearly revenue show here");
   }
-  // ---- watchlist (★ on stock pages )
+  else $("ord").innerHTML = $("big").innerHTML = fail;
+  // ---- watchlist (the star on stock pages)
   let wl = [];
   try { wl = JSON.parse(localStorage.getItem("bo_watch") || "[]").filter(s => by[s]); } catch (e) {}
   function drawWl() {
-    if (!wl.length) return;
-    document.getElementById("wlp").hidden = false;
-    document.getElementById("wl").innerHTML = wl.slice(0, 12).map(s => by[s]).map(r => `<a href="${stockUrl(r.s)}">${co(r.s, r.n, r.lg, esc(r.s), false)}
-      <span class="rt"><b>${inr(r.p)}</b>${chg(r.c)}</span></a>`).join("");
+    $("wl").innerHTML = wl.slice(0, 15).map(s => by[s]).map(r => `<a href="${stockUrl(r.s)}">${co(r.s, r.n, r.lg, esc(r.s), false)}<span class="sp"><span>${inr(r.p)}</span>${chg(r.c)}</span></a>`).join("")
+      || say("No shares saved yet", "Search for a share, open it and press the star to keep it here");
   }
   drawWl();
   // live prices (every 2 min in market hours): movers, indices and watchlist redraw with the new numbers
-  MM.onLive(() => { drawMovers(); drawIdx((document.querySelector("#ig button.on") || {}).dataset?.g || "Broad"); drawWl(); });
+  MM.onLive(() => { drawHead(); drawMovers(); drawIdx((document.querySelector("#ig button.on") || {}).dataset?.g || "Broad"); drawWl(); });
   MM.updated && MM.updated(d.made);
 })();
 </script>
+<style>@media (min-width:1100px){#wl{grid-template-columns:repeat(6,minmax(0,1fr))}}</style>
 </body>
 </html>

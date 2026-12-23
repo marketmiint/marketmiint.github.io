@@ -5,84 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Index valuation | Market Mint</title>
-<meta name="description" content="Indices: P/E, P/B and dividend yield compared. Every NSE index against its own history, with median, percentile and a plain verdict.">
+<meta name="description" content="All indices compared. Every NSE index against its own history, with median, percentile and a plain verdict.">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/nav.css?v=d74b52f0">
 <link rel="stylesheet" href="../assets/mm.css?v=4124c663">
 <style>
-:root{--z1:#0f8f55;--z2:#4aa673;--z3:#8a93a0;--z4:#d9822b;--z5:#d0342c}
-.ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+:root{--z1:var(--up);--z2:color-mix(in srgb,var(--up) 60%,var(--muted));--z3:var(--muted);--z4:color-mix(in srgb,var(--down) 60%,var(--muted));--z5:var(--down)}
 /* toolbar like the video: index picker + Compare all | Bands over */
-.tool{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;padding:12px 16px}
+.tool{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;padding:0 0 12px}
 .tool .grp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tool .lb{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.tool select{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;min-width:230px}
-.tool .btn.on{background:var(--mint-d);color:#fff;border-color:var(--mint-d)}
-.tool .sep{width:1px;height:26px;background:var(--line)}
-@media (max-width:700px){.tool .sep{display:none}.tool select{min-width:0;flex:1}.sub select{max-width:none;flex:1}}
+.tool .lb{font-size:13px;font-weight:500;color:var(--muted)}
+@media (max-width:700px){.tool .sep{display:none}.sub select{max-width:none;flex:1}}
 .ph .asof{font-weight:500;color:var(--muted);font-size:13px}
-.sub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.sub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
 .sub .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sub select{height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px;font:inherit;font-size:13px;max-width:220px}
-.lb2{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
-tr.gh td{background:var(--soft)!important;padding:0!important;cursor:pointer}
-tr.gh .gb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;font-size:14px;color:var(--ink);text-align:left;position:sticky;left:0;max-width:calc(100vw - 60px)}
-tr.gh .gb b{font-weight:700}tr.gh .gb small{color:var(--muted);font-size:12.5px;font-weight:500}
+.sub select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px;font:inherit;font-size:13px;max-width:220px}
+.lb2{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+#pick{max-width:272px}tr.gh td{background:var(--soft)!important;padding:0!important;cursor:pointer}
+tr.gh .gb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;font-size:14px;color:var(--ink);text-align:left;position:sticky;left:0;max-width:calc(100vw - 60px)}
+tr.gh .gb b{font-weight:500}tr.gh .gb small{color:var(--muted);font-size:13px;font-weight:500}
 tr.gh .car{display:inline-block;width:12px;transition:transform .15s;color:var(--muted)}tr.gh.on .car{transform:rotate(90deg)}
 tr.gh .mz{display:inline-flex;height:8px;width:120px;border-radius:4px;overflow:hidden;background:var(--line)}tr.gh .mz i{display:block;height:100%}
-tr.gh .gz{font-size:12px;color:var(--muted)}
-.sub input[type=search]{height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:13px;width:170px}
+tr.gh .gz{font-size:13px;color:var(--muted)}
+.sub input[type=search]{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:13px;width:170px}
 th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
 #tbl tbody tr{cursor:pointer}#tbl tbody tr:hover td{background:var(--soft)}
 #tbl td:first-child{position:sticky;left:0;background:var(--card);z-index:1}#tbl tbody tr:hover td:first-child{background:var(--soft)}
 #tbl th:first-child{position:sticky;left:0;z-index:2}
 #tbl td:first-child a{color:var(--ink)}#tbl tbody tr:hover td:first-child a{color:var(--mint-d)}
 .ty{text-align:left!important;color:var(--muted)}
-.zone{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:13px;white-space:nowrap}
+.zone{display:inline-flex;align-items:center;gap:5px;font-weight:500;font-size:13px;white-space:nowrap}
 .zone i{font-style:normal;font-size:10px}
 .z1{color:var(--z1)}.z2{color:var(--z2)}.z3{color:var(--z3)}.z4{color:var(--z4)}.z5{color:var(--z5)}
 .zsum{display:flex;gap:6px;flex-wrap:wrap}
-.zsum button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer;display:flex;gap:5px;align-items:center}
-.zsum button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.zsum button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:500;cursor:pointer;display:flex;gap:5px;align-items:center}
 .zsum b{color:var(--ink)}
 /* P/E vs own median */
-.vbars{padding:14px 16px 8px;overflow-x:auto}
+.vbars{padding:16px 0 8px;overflow-x:auto}
 .vbars svg{display:block;height:auto}
 .vbars .bar{cursor:pointer}.vbars .bar:hover rect{opacity:.75}
 /* one index */
-.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid var(--line)}
-.dh h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.dh h3{margin:0 0 4px;font-size:20px}
 .dh .x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.kpis>div{padding:12px 16px;border-right:1px solid var(--line)}.kpis>div:last-child{border-right:0}
-.kpis small{display:block;color:var(--muted);font-size:12px}.kpis b{font-size:18px}.kpis span{font-size:12px;color:var(--muted)}
+.kpis>div{padding:12px 0;border-right:1px solid var(--line)}.kpis>div:last-child{border-right:0}
+.kpis small{display:block;color:var(--muted);font-size:13px}.kpis b{font-size:18px}.kpis span{font-size:13px;color:var(--muted)}
 .kpis .zone{font-size:16px}
 @media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpis>div{border-bottom:1px solid var(--line)}}
-.dctl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px 0}
-.vchart{padding:6px 8px 0}.vchart svg{width:100%;height:auto;display:block}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:4px 18px 12px}
+.dctl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0 0}
+.vchart{padding:8px 0 0}.vchart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:4px 0 12px}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:16px;height:0;border-top:2px solid}
-.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
-.how div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0 16px}
 .how b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
 @media (max-width:760px){.how{grid-template-columns:1fr}}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;padding:6px 9px;border-radius:8px;z-index:50;white-space:nowrap}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;padding:6px 9px;border-radius:8px;z-index:50;white-space:nowrap}
+.tool select{min-width:216px}.tool .btn.on{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.zsum button{border-color:transparent;padding:4px 8px;color:var(--muted)}.zsum button.on{border-color:var(--line);box-shadow:none;background:var(--soft)}
+.dh h3{font-size:24px}.kpis b{font-size:24px;line-height:32px;font-weight:500}.kpis>div:first-child{padding-left:0}.kpis>div:not(:first-child){padding-left:16px}
+.how{gap:16px 32px}.how div{font-size:14px;line-height:20px;color:var(--muted)}
 </style>
 </head>
 <body data-root="../">
 <script src="../assets/mm.js?v=70b54371"></script>
 <main class="wrap">
-  <div class="ttl">
-    <h1 class="pt">Market</h1>
-    <span class="seg2"><a href="../market/">Health &amp; indices</a><a href="./" class="on">Valuation</a></span>
+  <div class="ptop"><h1 class="pt">Market</h1><span class="seg2 vt" aria-label="Market views"><a href="../market/">Health &amp; indices</a><a href="./" class="on">Valuation</a></span>
   </div>
-  <p class="lead">Is each index cheap or expensive against its <b>own</b> history? Today's P/E, P/B and dividend yield for every NSE index, next to its usual level.</p>
+  <p class="lead">Today's P/E, P/B and dividend yield of every NSE index, next to its own usual level</p>
 
   <section class="panel"><div class="tool">
-    <div class="grp"><span class="lb">Category</span><select id="pcat" aria-label="Category" style="min-width:0"></select><span class="lb">Index</span><select id="pick" aria-label="Choose an index"><option value="">Choose an index…</option></select>
+    <div class="grp"><span class="lb">Index</span><select id="pick" aria-label="Choose an index"><option value="">Choose an index…</option></select>
       <button class="btn s on" id="all" type="button">Compare all</button></div>
     <span class="sep"></span>
     <div class="grp"><span class="lb">Bands over</span><span class="seg" id="win"><button data-v="all">All history</button><button data-v="10y">10Y</button><button data-v="5y">5Y</button><button data-v="m21" class="on" title="NSE has used consolidated earnings for index P/E since 1 Apr 2021">Since Apr 2021</button></span></div>
@@ -90,8 +86,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
 
   <div id="cmp">
     <section class="panel">
-      <h2 class="ph"><span>Indices: P/E, P/B and dividend yield compared</span><span class="asof" id="asof"></span></h2>
-      <div class="sub"><span>NSE indices with 10+ years of history, each against its own past · click a row for its stocks</span>
+      <h2 class="ph"><span>All indices compared</span><span class="asof" id="asof"></span></h2>
+      <div class="sub"><span>Indices with 10 or more years of history. Click one to see its stocks</span>
         <span class="r"><select id="fcat" aria-label="Category"></select><select id="fsec" aria-label="Sector"></select>
           <label class="lb2">Group by <select id="fby" aria-label="Group by"><option value="cat">Category</option><option value="sec">Sector</option><option value="zone">Zone</option><option value="">No grouping</option></select></label>
         <input type="search" id="q" placeholder="Find an index"></span></div>
@@ -100,7 +96,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
     </section>
 
     <section class="panel">
-      <h2 class="ph"><span>P/E vs own median</span><span class="asof">Below zero: cheaper than usual. Above zero: dearer than usual.</span></h2>
+      <h2 class="ph"><span>P/E vs own median</span><span class="asof">Below zero is cheaper than usual, above zero is dearer</span></h2>
       <div class="vbars" id="bars"></div>
     </section>
   </div>
@@ -116,7 +112,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
       <div><b>Which indices are here</b>Only NSE indices with at least 10 years of P/E, P/B and dividend yield history, so "usual" covers a full market cycle. Newer indices have too little past to judge.</div>
       <div><b>Zone (P/E)</b>Undervalued below 15, slightly undervalued 15 to 35, fairly valued 35 to 65, slightly overvalued 65 to 85, overvalued 85 and above (P/E percentile).</div>
     </div>
-    <p class="pad muted" style="font-size:13px;margin:0;padding-top:0">Source: NSE Indices (niftyindices.com), updated every trading evening. NSE has used consolidated earnings for index P/E since 1 April 2021, which made P/E read lower than before, so "Since Apr 2021" is the fairest P/E comparison. Each index is judged only against itself. A cheap index can stay cheap, so check the <a href="../market/">safety light</a> too. For learning only, not investment advice.</p>
+    <p class="pad muted" style="font-size:13px;margin:0;padding-top:0">Source: NSE Indices (niftyindices.com), updated every trading evening. NSE has used consolidated earnings for index P/E since 1 April 2021, which made P/E read lower than before, so "Since Apr 2021" is the fairest P/E comparison. Each index is judged only against itself. A cheap index can stay cheap, so check the <a href="../market/">safety light</a> too.</p>
   </section>
 </main>
 <div class="tip" id="tip" hidden></div>
@@ -138,7 +134,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
   let D, IDX = {};
   try {
     [D, IDX] = await Promise.all([vj("index.json"), MM.getJSON("indices.json").then(x => Object.fromEntries((x.indices || []).map(i => [slug(i.name), i]))).catch(() => ({}))]);
-  } catch (e) { $("cmp").innerHTML = '<section class="panel"><div class="empty">Valuation data is not ready yet. Please check back after 8:30 PM.</div></section>'; return; }
+  } catch (e) { $("cmp").innerHTML = '<section class="panel"><div class="empty"><b>Valuation could not load</b>Check your internet connection, then reload the page</div></section>'; return; }
   // only indices with at least 10 years of history: shorter ones have too little past to judge "usual"
   const MIN_YEARS = 10;
   const cutFrom = (() => { const d = new Date(D.t); d.setFullYear(d.getFullYear() - MIN_YEARS); return d.toISOString().slice(0, 10); })();
@@ -160,8 +156,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
     $("pick").value = S.open;
     const cnt = c => rows.filter(r => catOf(r) === c).length;
     const copts = `<option value="">All categories (${rows.length})</option>` + CATS.filter(([c]) => cnt(c)).map(([c, t]) => `<option value="${c}">${t} (${cnt(c)})</option>`).join("");
-    $("pcat").innerHTML = $("fcat").innerHTML = copts;
-    $("pcat").value = $("fcat").value = S.cat;
+    $("fcat").innerHTML = copts;
+    $("fcat").value = S.cat;
     const secs = [...new Set(rows.filter(r => !S.cat || catOf(r) === S.cat).map(secOf))].sort((a, b) => (a === "Diversified") - (b === "Diversified") || secName(a).localeCompare(secName(b)));
     $("fsec").innerHTML = '<option value="">All sectors</option>' + secs.map(x => `<option value="${esc(x)}">${esc(secName(x))}</option>`).join("");
     if (!secs.includes(S.sec)) S.sec = "";
@@ -236,16 +232,17 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
   function bars(a) {
     const b = a.map(r => [r, vsMed(r)]).filter(x => x[1] != null).sort((x, y) => x[1] - y[1]);
     if (!b.length) { $("bars").innerHTML = `<div class="empty">${S.by ? "Open a group in the table above to compare its indices here." : "Nothing to show."}</div>`; return; }
-    const n = b.length, cw = Math.max(16, Math.min(40, (($("bars").clientWidth || 1100) - 100) / n)), W = n * cw + 60, top = 16, mid = 150, base = mid * 2 - top, H = base + 150;
+    const n = b.length, cw = Math.max(18, (($("bars").clientWidth || 1100) - 52) / n), W = n * cw + 52, top = 16, mid = 150, base = mid * 2 - top, H = base + 136;
+    const bw = Math.min(28, cw - 4);
     const mx = Math.max(10, ...b.map(x => Math.abs(x[1])));
     const sc = v => v / mx * (mid - top - 6);
-    const grid = [-1, -.5, 0, .5, 1].map(f => { const y = mid - f * (mid - top - 6); return `<line x1="44" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" ${f ? 'stroke-dasharray="3 4"' : ""}/><text x="38" y="${y + 4}" font-size="11" fill="var(--muted)" text-anchor="end">${f ? (f > 0 ? "+" : "") + Math.round(f * mx) + "%" : "0"}</text>`; }).join("");
+    const grid = [-1, -.5, 0, .5, 1].map(f => { const y = mid - f * (mid - top - 6); return `<line x1="44" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" ${f ? 'stroke-dasharray="3 4"' : ""}/><text x="38" y="${y + 4}" font-size="12" fill="var(--muted)" text-anchor="end">${f ? (f > 0 ? "+" : "") + Math.round(f * mx) + "%" : "0"}</text>`; }).join("");
     const cols = b.map(([r, v], i) => {
       const x = 50 + i * cw, h = Math.abs(sc(v)), z = zoneOf(pctOf(r));
-      return `<g class="bar" data-i="${r.id}"><title>${esc(r.name)}: ${pct(v)} vs median</title><rect x="${x + 2}" y="${v > 0 ? mid - h : mid}" width="${cw - 4}" height="${Math.max(1, h)}" rx="2" fill="var(--${z ? z[2] : "z3"})"/>
-        <text transform="translate(${x + cw / 2 + 3},${base + 10}) rotate(-60)" font-size="10.5" fill="var(--muted)" text-anchor="end">${esc((t => t.length > 24 ? t.slice(0, 23) + "…" : t)(r.name.replace(/^Nifty\s?/i, "")))}</text></g>`;
+      return `<g class="bar" data-i="${r.id}"><title>${esc(r.name)}: ${pct(v)} vs median</title><rect x="${x + (cw - bw) / 2}" y="${v > 0 ? mid - h : mid}" width="${bw}" height="${Math.max(1, h)}" rx="2" fill="var(--${z ? z[2] : "z3"})"/>
+        <text transform="translate(${x + cw / 2 + 3},${base + 10}) rotate(-60)" font-size="12" fill="var(--muted)" text-anchor="end">${esc((t => t.length > 24 ? t.slice(0, 23) + "…" : t)(r.name.replace(/^Nifty\s?/i, "")))}</text></g>`;
     }).join("");
-    const full = Math.max(W, $("bars").clientWidth - 32);
+    const full = Math.max(W, $("bars").clientWidth);
     $("bars").innerHTML = `<svg viewBox="0 0 ${full} ${H}" width="${full}">${grid}${cols}</svg>`;
     $("bars").querySelectorAll(".bar").forEach(g => g.onclick = () => open(g.dataset.i));
   }
@@ -311,12 +308,12 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
     let path = ""; v.forEach((x, i) => { if (x != null) path += (path && v[i - 1] != null ? "L" : "M") + X(i).toFixed(1) + " " + Y(x).toFixed(1); });
     const lab0 = {}; [[dear, "h"], [med, "m"], [cheap, "l"]].filter(x => x[0] != null).map(([y, n]) => [Y(y), n]).sort((a, b) => a[0] - b[0])
       .reduce((prev, [y, n]) => { const yy = Math.max(y, prev + 13); lab0[n] = yy; return yy; }, -99);
-    const hl = (y, col, dash, n) => y == null ? "" : `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(${col})" stroke-width="1.5" stroke-dasharray="${dash}"/><text x="${W - P.r + 5}" y="${lab0[n] + 4}" font-size="11" font-weight="700" fill="var(${col})">${y.toFixed(1)}</text>`;
+    const hl = (y, col, dash, n) => y == null ? "" : `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(${col})" stroke-width="1.5" stroke-dasharray="${dash}"/><text x="${W - P.r + 5}" y="${lab0[n] + 4}" font-size="12" font-weight="700" fill="var(${col})">${y.toFixed(1)}</text>`;
     const band = cheap != null && dear != null ? `<rect x="${P.l}" width="${W - P.l - P.r}" y="${Y(Math.max(cheap, dear))}" height="${Math.abs(Y(cheap) - Y(dear))}" fill="var(--soft)"/>` : "";
     const years = []; let yy0 = "";
     d.forEach((x, i) => { const y = x.slice(0, 4); if (y !== yy0) { yy0 = y; years.push(i); } });
     const step = Math.ceil(years.length / (W < 600 ? 5 : 9));
-    const lab = years.filter((_, j) => j % step === 0 && j > 0).map(i => `<text x="${X(i)}" y="${Ht - 6}" font-size="11" fill="var(--muted)" text-anchor="middle">${d[i].slice(0, 4)}</text>`).join("");
+    const lab = years.filter((_, j) => j % step === 0 && j > 0).map(i => `<text x="${X(i)}" y="${Ht - 6}" font-size="12" fill="var(--muted)" text-anchor="middle">${d[i].slice(0, 4)}</text>`).join("");
     const mi = d.findIndex(x => x >= D.method);
     const meth = k === "pe" && mi > 0 && !r.own ? `<line x1="${X(mi)}" x2="${X(mi)}" y1="${P.t}" y2="${Ht - P.b}" stroke="var(--muted)" stroke-dasharray="4 4"/>` : "";
     const last = v.length - 1;
@@ -353,7 +350,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover,th.s.on{color:var(--ink)}
     b.onclick = () => { S.win = b.dataset.v; $("win").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); table(); url(); if (S.open && H[S.open]) drawDetail(rows.find(r => r.id === S.open)); };
   });
   const refilter = () => { S.og = null; picker(); table(); url(); };
-  $("fcat").onchange = $("pcat").onchange = e => { S.cat = e.target.value; refilter(); if (S.open) { const o = rows.find(x => x.id === S.open); if (!o || (S.cat && catOf(o) !== S.cat)) open(""); } };   // keep the open index unless it is outside the new category
+  $("fcat").onchange = e => { S.cat = e.target.value; refilter(); if (S.open) { const o = rows.find(x => x.id === S.open); if (!o || (S.cat && catOf(o) !== S.cat)) open(""); } };   // keep the open index unless it is outside the new category
   $("fsec").onchange = e => { S.sec = e.target.value; refilter(); };
   $("fby").onchange = e => { S.by = e.target.value; refilter(); };
   $("q").oninput = e => { S.q = e.target.value; S.og = null; table(); };

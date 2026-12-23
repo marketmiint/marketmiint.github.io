@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Results heatmap: share-price moves since results | Market Mint</title><meta name="description" content="Every NSE company&#x27;s share-price move since its quarterly results, by sector. Updated daily.">
 <link rel="icon" href="../logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/nav.css"><link rel="stylesheet" href="../assets/mm.css">
 <style>
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
@@ -12,11 +12,11 @@
 .ctl select,.ctl input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .ctl input{flex:1 1 200px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:var(--card);color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button{font:inherit;font-size:13px;font-weight:500;border:0;background:var(--card);color:var(--muted);padding:8px 11px;cursor:pointer}
 .seg button.on{background:var(--soft);color:var(--ink)}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
-.sum span{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sum span{display:block;font-size:13px;color:var(--muted);font-weight:500}
 .sum b{font-size:21px;font-variant-numeric:tabular-nums}
 @media (max-width:720px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sec h2 .avg{font-variant-numeric:tabular-nums}
@@ -27,31 +27,31 @@
 .tile.L{grid-column:span 2;grid-row:span 2;font-size:13px}.tile.L b{font-size:14px}
 .tile.M{grid-column:span 2}
 .tile:hover{outline:2px solid var(--ink)}
-.legend2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted);margin:-4px 0 12px}
+.legend2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted);margin:-4px 0 12px}
 .legend2 i{display:block;width:160px;height:8px;border-radius:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:720px){.two{grid-template-columns:1fr}}
 .mini{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
 .mini:last-child{border-bottom:0}.mini:hover{background:var(--soft)}
-.mini .r{font-weight:700;font-variant-numeric:tabular-nums}
-.mini small{color:var(--muted);display:block;font-size:12px}
+.mini .r{font-weight:500;font-variant-numeric:tabular-nums}
+.mini small{color:var(--muted);display:block;font-size:13px}
 .tbl{overflow-x:auto}
 .tbl table th{cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
 .tbl table th.on{color:var(--ink)}
 .tbl td:first-child,.tbl th:first-child{position:sticky;left:0;background:var(--card);z-index:1;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 .tbl tr:hover td{background:var(--soft)}
-.tbl td a{text-decoration:none;font-weight:600}
+.tbl td a{text-decoration:none;font-weight:500}
 .tbl small{color:var(--muted);font-weight:500;margin-left:4px}
-.more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--mint-d);font:inherit;font-weight:700;padding:12px;cursor:pointer}
+.more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--mint-d);font:inherit;font-weight:500;padding:12px;cursor:pointer}
 dialog{border:0;padding:0;border-radius:18px;max-width:min(480px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(5,15,11,.6)}
 .mb{padding:16px}.mb h3{margin:0 0 2px;font-size:18px}
 .mrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px}
-.mrow span:first-child{color:var(--muted)}.mrow span:last-child{font-weight:600;text-align:right}
+.mrow span:first-child{color:var(--muted)}.mrow span:last-child{font-weight:500;text-align:right}
 .mact{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn{flex:1;text-align:center;text-decoration:none;font:inherit;font-weight:500;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn.p{background:var(--mint);color:#06281c;border-color:var(--mint)}
-.note2{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+.note2{font-size:13px;color:var(--muted);margin:-6px 0 14px}
 .more[hidden]{display:none}
 #iT td{white-space:nowrap}
 </style></head>
@@ -76,7 +76,7 @@ const pc = (v, d=1) => v == null ? "–" : v > 999 ? ">+999%" : v < -999 ? "<−
 const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
 const crs = v => v == null ? "–" : v >= 100000 ? "₹" + (v/100000).toFixed(2) + " L Cr" : "₹" + Math.round(v).toLocaleString("en-IN") + " Cr";
 const capOf = m => m >= 100000 ? "Large" : m >= 30000 ? "Mid" : m >= 5000 ? "Small" : "Micro";
-const GR = {"Strong growth":["💎","#085c6e"],"Good growth":["🚀","#0a8f5a"],"Growing":["✅","#5cbf8a"],"Flat":["🟡","#d9a521"],"Falling":["🔻","#c43434"],"Loss":["🔴","#8c1c1c"]};
+const GR = {"Strong growth":["","#085c6e"],"Good growth":["","#0a8f5a"],"Growing":["","#5cbf8a"],"Flat":["","#d9a521"],"Falling":["","#c43434"],"Loss":["","#8c1c1c"]};
 const fmtDay = iso => new Date(iso + "T12:00:00+05:30").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
 let DATA = null, PAGES = new Set();
 const page = sym => MM.stockUrl(sym);
@@ -116,7 +116,9 @@ function liveSeason() {
     for (const r of S.rows) {
       if (r._p0 === undefined) { r._p0 = r.price; r._m0 = r.mcap; r._v0 = r.move; }
       const x = L.s[r.sym]; if (!x || !r._p0) continue;
-      const k = x[0] / r._p0;
+      // split or bonus today: NSE's day % is already adjusted but last evening's price is not, so when the two
+      // disagree on yesterday's close use the day % alone
+      const q = x[0] / (1 + (x[1] || 0) / 100) / r._p0, k = x[1] != null && Math.abs(q - 1) > 0.15 ? 1 + x[1] / 100 : x[0] / r._p0;
       r.price = x[0];
       if (r._m0 != null) r.mcap = r._m0 * k;
       if (r._v0 != null) r.move = ((1 + r._v0 / 100) * k - 1) * 100;
@@ -145,13 +147,13 @@ function draw() {
   const up = mv.filter(r => r.move > 0).length;
   const avg = mv.length ? mv.reduce((a, r) => a + r.move, 0) / mv.length : null;
   const med = mv.length ? mv.map(r => r.move).sort((a, b) => a - b)[Math.floor(mv.length / 2)] : null;
-  $("#sum").innerHTML = `<div><span>Reported</span><b>${rows.length}</b></div><div><span>Up since results</span><b>${mv.length ? Math.round(up / mv.length * 100) + "%" : "–"}</b></div>
+  $("#sum").innerHTML = `<div><span>Reported</span><b>${rows.length.toLocaleString("en-IN")}</b></div><div><span>Up since results</span><b>${mv.length ? Math.round(up / mv.length * 100) + "%" : "–"}</b></div>
     <div><span>Average move</span><b class="${cls(avg)}">${pc(avg)}</b></div><div><span>Median move</span><b class="${cls(med)}">${pc(med)}</b></div>`;
   $("#legend").innerHTML = st.colour === "move"
     ? `<span>−15%</span><i style="background:linear-gradient(90deg,rgb(196,52,52),rgb(110,122,116),rgb(10,143,90))"></i><span>+15%</span><span>· big tiles = large caps</span>`
     : Object.entries(GR).map(([k, v]) => `<span style="display:flex;gap:4px;align-items:center"><b style="width:10px;height:10px;border-radius:3px;background:${v[1]};display:inline-block"></b>${k}</span>`).join("") + `<span>· grey = not graded yet</span>`;
   const top = mv.slice().sort((a, b) => b.move - a.move);
-  const list = (arr, t) => `<div class="panel"><h2>${t}</h2>${arr.map(r => `<div class="mini" data-s="${esc(r.sym)}"><div>${esc(r.name)}<small>${fmtDay(r.day)}${r.rating ? " · " + GR[r.rating][0] + " " + r.rating : ""}</small></div><div class="r ${cls(r.move)}">${pc(r.move)}</div></div>`).join("") || `<div class="empty">Nothing yet</div>`}</div>`;
+  const list = (arr, t) => `<div class="panel"><h2>${t}</h2>${arr.map(r => `<div class="mini" data-s="${esc(r.sym)}"><div>${esc(r.name)}<small>${fmtDay(r.day)}${r.rating ? " · " + r.rating : ""}</small></div><div class="r ${cls(r.move)}">${pc(r.move)}</div></div>`).join("") || `<div class="empty">Nothing yet</div>`}</div>`;
   $("#movers").innerHTML = list(top.slice(0, 8), "Top gainers since results") + list(top.slice(-8).reverse(), "Top losers since results");
   const secs = {};
   rows.forEach(r => (secs[r.sector || "Other"] = secs[r.sector || "Other"] || []).push(r));
@@ -173,4 +175,27 @@ document.addEventListener("click", e => {
 $("#q").addEventListener("input", e => { st.q = e.target.value.trim().toLowerCase(); draw(); });
 loadData().then(() => { $("#season").addEventListener("change", draw); draw(); });
 </script>
-</main></body></html>
+</main><style>
+.tool,.ctl,.ctl2{gap:12px!important}
+.ctl select,.ctl input,#vInst .ctl2 select,#vInst .ctl2 input{height:36px;border-radius:8px;box-sizing:border-box;padding:0 12px}
+.seg,#vInst .sz{border-radius:8px}.seg button,#vInst .sz button{font-weight:500}
+.sum{gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px}
+.sum div{border:0;border-right:1px solid var(--line);border-radius:0;padding:16px 24px}.sum div:last-child{border-right:0}
+.sum span,#vInst .lbl{font-size:13px;font-weight:400;text-transform:none;letter-spacing:0}
+.sum b{font-size:24px;font-weight:500}
+.panel.sec,.two .panel,.tbl{border-radius:16px}
+.mini{padding:12px 20px}.mini .r,.mini small{font-weight:500;font-size:13px}.mini .r{font-size:14px}
+.more{font-weight:500}
+.tbl td a,.tbl small{font-weight:500}.tbl td:first-child,.tbl th:first-child{max-width:240px;white-space:normal}
+dialog{border-radius:16px}dialog::backdrop{background:rgba(0,0,0,.4)}
+.mb{padding:24px}.btn{font-weight:500;border-radius:8px}.btn.p{background:var(--mint-d);color:var(--on-acc);border-color:var(--mint-d)}
+.note2{font-size:13px}
+.tile{font-size:11px}
+#vInst .ihead h1{font-size:24px;font-weight:500;letter-spacing:0}
+#vInst .explain{gap:24px}#vInst .explain div{background:none;border:0;padding:0;font-size:14px}#vInst .explain b{font-weight:500}
+#vInst .big{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px}
+#vInst .lists button{border-width:1px;border-radius:12px;padding:12px 16px}#vInst .lists button b{font-weight:500}
+#iT .pill{background:none!important;padding:0!important;border:0!important;border-radius:0!important;font-size:13px;font-weight:500}
+@media (max-width:720px){.sum div:nth-child(2){border-right:0}.sum div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+</body></html>

@@ -8,30 +8,25 @@
 <meta name="description" content="Every NSE quarterly result this season, graded, with sales and profit growth and the next-day share move. Plus the results calendar.">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/nav.css?v=d74b52f0">
 <link rel="stylesheet" href="../assets/mm.css?v=4124c663">
 <style>
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
-.chips button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#resP .fbar select,#upP .fbar select{max-width:144px}#resP .fbar input,#upP .fbar input{width:160px}.g2{gap:8px 24px}
+@media (max-width:760px){#resP .fbar select,#upP .fbar select{max-width:none;min-width:0;width:auto;flex:1 1 calc(50% - 8px)}#resP .fbar input,#upP .fbar input{width:100%}}
 td .co{max-width:260px}
-.yo{display:block;font-size:12.5px;font-weight:600}
-.day{padding:10px 18px;font-size:13px;font-weight:700;color:var(--muted);background:var(--soft);border-bottom:1px solid var(--line)}
-.dist{display:flex;height:8px;border-radius:5px;overflow:hidden;margin-top:8px}
-.dist i{display:block;height:100%}
-.trc{text-align:left!important;min-width:170px}table.nochart .trc{display:none}table:not(.nochart) .grc{display:none}.trs{width:136px;height:34px;display:block}#cvm{margin-left:6px}table.nochart~*{}
+.yo{display:block;font-size:13px;font-weight:500}
+.day{padding:20px 0 8px;font-size:14px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}.day:first-child{padding-top:4px}
+.trc{text-align:left!important;min-width:170px}table.nochart .trc{display:none}table:not(.nochart) .grc{display:none}.trs{width:136px;height:34px;display:block}.trs{max-width:100%}
 </style>
 </head>
 <body data-root="../">
 <script src="../assets/mm.js?v=70b54371"></script>
 <main class="wrap">
-  <div class="top">
-    <div><h1 class="pt">Earnings</h1><p class="lead" style="margin:0">Every quarterly result on NSE this season, graded by our bot, with growth and how the share reacted.</p></div>
-    <span class="seg2" id="view"><button data-v="results" class="on">Results</button><a href="../screener/">Full table</a><a href="../heatmap/">Heatmap</a><a href="../pead/">PEAD</a><button data-v="upcoming">Upcoming</button></span>
+  <div class="ptop"><h1 class="pt">Earnings</h1>
+    <span class="seg2 vt" id="view" aria-label="Earnings views"><button data-v="results" class="on">Results</button><a href="../screener/">Full table</a><a href="../heatmap/">Heatmap</a><a href="../pead/">PEAD</a><button data-v="upcoming">Upcoming</button></span>
   </div>
-  <div style="height:14px"></div>
+  <p class="lead">Every quarterly result filed on NSE this season, graded on growth, with how the share moved afterwards</p>
   <div class="stats" id="stats"></div>
   <div id="strip"></div>
 
@@ -48,9 +43,9 @@ td .co{max-width:260px}
         <option value="d">Newest first</option><option value="sy">Sales growth</option><option value="py">Profit growth</option>
         <option value="d1">Results-day move</option><option value="mv">Move since results</option><option value="m">Market cap</option></select>
     </div>
-    <div class="fbar" style="padding-top:10px"><span class="seg2" id="cvt"><button type="button" data-v="c">Charts</button><button type="button" data-v="n">Normal</button></span><span class="seg2" id="cvm"><button type="button" data-m="p">Profit</button><button type="button" data-m="s">Sales</button></span><span class="chips" id="rt"></span><span class="muted" id="cnt" style="margin-left:auto;font-size:13px"></span></div>
-    <div class="tscroll"><table><thead><tr><th>Company</th><th class="trc">Last 8 quarters</th><th>Date</th><th class="grc">Grade</th><th>Sales ₹ Cr</th><th>Net profit ₹ Cr</th><th>OPM</th><th>Results day</th><th>Since results</th><th>Price</th><th><span class="sr" style="position:absolute;left:-9999px">Share</span></th></tr></thead>
-      <tbody id="tb"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody></table></div>
+    <div class="fbar g2"><span class="seg2" id="cvt"><button type="button" data-v="c">Charts</button><button type="button" data-v="n">Normal</button></span><span class="seg2" id="cvm"><button type="button" data-m="p">Profit</button><button type="button" data-m="s">Sales</button></span><span class="chips" id="rt"></span><span class="muted" id="cnt" style="margin-left:auto;font-size:13px"></span></div>
+    <div class="tscroll"><table><thead><tr><th>Company</th><th class="trc">Last 8 quarters</th><th>Date</th><th class="grc">Grade</th><th>Sales ₹ Cr</th><th>Net profit ₹ Cr</th><th>OPM</th><th>Results day</th><th>Since results</th><th>Price</th></tr></thead>
+      <tbody id="tb"><tr><td colspan="10" class="empty">Loading…</td></tr></tbody></table></div>
     <button class="more" id="more" hidden>Show more</button>
     <div class="note">Grades are based on growth only, never the share price: sales, operating profit and net profit against the same quarter last year (counts double) and last quarter. Strong growth, Good growth, Growing, Flat, Falling; a net loss is graded Loss. "Small base" = growth above 300% from a small number a year ago. Sales and profit are from the NSE filing, consolidated where filed; growth is against the same quarter last year (from Yahoo Finance for a few hours until the NSE numbers are in). Results day = share move on the first trading day after the result; since results = move from the day before the result to the latest close. "–" grade = not graded yet. <span data-upd></span></div>
   </section>
@@ -71,12 +66,12 @@ td .co{max-width:260px}
 (async () => {
   const { esc, inr, crs, pct, cls, capOf, stockUrl, fmtDate, fmtShort, co } = MM;
   const RT = ["Strong growth", "Good growth", "Growing", "Flat", "Falling", "Loss"];
-  const RC = { "Strong growth": "#0f8f55", "Good growth": "#5cc48a", Growing: "#5b8fe0", Flat: "#b8bec7", Falling: "#e0645c", Loss: "#a3291f" };
+  const RC = { "Strong growth": "var(--up)", "Good growth": "color-mix(in srgb,var(--up) 60%,var(--card))", Growing: "color-mix(in srgb,var(--up) 35%,var(--card))", Flat: "var(--line)", Falling: "color-mix(in srgb,var(--down) 55%,var(--card))", Loss: "var(--down)" };
   const [er, sj, dash, QT] = await Promise.all([MM.getJSON("earnings.json"),
     fetch("../data/season.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null),
     fetch("../data/dashboard.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null),
     MM.getJSON("qtrend.json").catch(() => ({}))]);
-  const GC = { "Strong growth": "#0a6638", "Good growth": "#16a05a", "Growing": "#3b6fd4", "Flat": "#8a94a6", "Falling": "#d9602d", "Loss": "#c0392b" };
+  const GC = { "Strong growth": "var(--up)", "Good growth": "var(--up)", "Growing": "var(--up)", "Flat": "var(--muted)", "Falling": "var(--down)", "Loss": "var(--down)" };
   const trMetric = () => localStorage.getItem("mm-er-tm") === "s" ? 1 : 2;   // 2 = net profit (default), 1 = sales
   const QL = iso => { const y = +iso.slice(0, 4), m = +iso.slice(5, 7), q = { 6: 1, 9: 2, 12: 3, 3: 4 }[m], fy = m > 3 ? y + 1 : y; return `${["", "Jun", "Sep", "Dec", "Mar"][q]} ${y} quarter (Q${q} FY${String(fy).slice(2)})`; };
   const slotQ = (q0, i, n) => { let y = +q0.slice(0, 4), m = +q0.slice(5, 7); for (let k = 0; k < n - 1 - i; k++) { m -= 3; if (m < 1) { m += 12; y--; } } return `${y}-${String(m).padStart(2, "0")}-${m === 3 || m === 12 ? 31 : 30}`; };
@@ -86,7 +81,7 @@ td .co{max-width:260px}
     const mx = Math.max(...v.map(Math.abs)) || 1, gcol = GC[MM.rtName(r.rt)] || "var(--mint-d)", n = a.length;
     return `<svg class="trs" viewBox="0 0 128 34" preserveAspectRatio="none">${a.map((x, i) => { if (x == null) return ""; const h = Math.max(2, Math.abs(x) / mx * 32), last = i === n - 1;
       const what = trMetric() === 1 ? "Sales" : "Net profit", yo = i >= 4 && a[i - 4] != null && a[i - 4] > 0 ? ` · ${(x / a[i - 4] - 1) * 100 >= 0 ? "+" : ""}${Math.round((x / a[i - 4] - 1) * 100)}% vs same quarter last year` : "";
-      return `<rect x="${i * 16 + 1}" y="${34 - h}" width="13" height="${h}" rx="2" fill="${last ? gcol : x < 0 ? "#e7a39b" : "#a5cdb7"}"><title>${QL(slotQ(t[0], i, n))}\n${what}: ${x < 0 ? "loss of ₹" : "₹"}${Math.abs(x).toLocaleString("en-IN")} Cr${yo}${last && r.rt ? "\nOur grade: " + MM.rtName(r.rt) : ""}</title></rect>`; }).join("")}</svg>`;
+      return `<rect x="${i * 16 + 1}" y="${34 - h}" width="13" height="${h}" rx="2" fill="${last ? gcol : x < 0 ? "color-mix(in srgb,var(--down) 40%,var(--card))" : "color-mix(in srgb,var(--up) 32%,var(--card))"}"><title>${QL(slotQ(t[0], i, n))}\n${what}: ${x < 0 ? "loss of ₹" : "₹"}${Math.abs(x).toLocaleString("en-IN")} Cr${yo}${last && r.rt ? "\nOur grade: " + MM.rtName(r.rt) : ""}</title></rect>`; }).join("")}</svg>`;
   };
   // our Telegram results cards (updated every 5 min): numbers for a result the same day, before the NSE download at night
   const cards = {};
@@ -123,8 +118,8 @@ td .co{max-width:260px}
     const el = document.getElementById("strip"); if (!el) return;
     const top = sea.rows.filter(r => r.sy != null && r.py != null && r.sy > 0 && r.py > 0 && r.sy <= 500 && r.py <= 500 && (r.m || 0) >= 500).sort((a, b) => Math.min(b.sy, b.py) - Math.min(a.sy, a.py)).slice(0, 12);
     if (!top.length) { el.innerHTML = ""; return; }
-    MM.strip(el, "Top growth · " + (sea.label || "this season"), "Sales and profit both up · Mcap 500 Cr+", top.map(r => ({ pct: "+" + Math.round(Math.min(r.sy, r.py)) + "%", name: r.n || r.s, sub: "NSE: " + r.s,
-      lines: [["Sales", pct(r.sy)], ["Net profit", pct(r.py)]], ft: r.m ? crs(r.m) : "", href: stockUrl(r.s), ptip: "The smaller of sales growth and profit growth vs the same quarter last year", tip: `${r.n || r.s}: sales ${pct(r.sy)} and net profit ${pct(r.py)} vs the same quarter last year. Market cap ${crs(r.m)}. Click to open the company page.` })));
+    MM.strip(el, "Top growth · " + (sea.label || "this season"), "Sales and profit both up, market cap above ₹500 Cr", top.map(r => ({ pct: "+" + Math.round(Math.min(r.sy, r.py)) + "%", name: r.n || r.s, sub: "NSE: " + r.s,
+      lines: [["Sales", pct(r.sy)], ["Net profit", pct(r.py)], ...(r.m ? [["Market cap", crs(r.m)]] : [])], ft: "", href: stockUrl(r.s), ptip: "The smaller of sales growth and profit growth vs the same quarter last year", tip: `${r.n || r.s}: sales ${pct(r.sy)} and net profit ${pct(r.py)} vs the same quarter last year. Market cap ${crs(r.m)}. Click to open the company page.` })));
   }
   function stats(sea) {
     topStrip(sea);
@@ -135,13 +130,11 @@ td .co{max-width:260px}
     const mv = rs.map(r => r.d1).filter(v => v != null);
     document.getElementById("stats").innerHTML = `
       <div class="s"><small>Results declared</small><b>${n.toLocaleString("en-IN")}</b><span>${esc(sea.label)} · to ${fmtShort(sea.asof)}</span></div>
-      <div class="s"><small>Strong or good growth</small><b>${Math.round((cnt["Strong growth"] + cnt["Good growth"]) / graded * 100)}%</b>
-        <div class="dist">${RT.map(r => `<i title="${r}: ${cnt[r]}" style="width:${cnt[r] / graded * 100}%;background:${RC[r]}"></i>`).join("")}</div></div>
+      <div class="s"><small>Strong or good growth</small><b>${Math.round((cnt["Strong growth"] + cnt["Good growth"]) / graded * 100)}%</b><span>of graded results</span></div>
       <div class="s"><small>Median sales growth</small><b class="${cls(med(rs.map(r => r.sy)))}">${pct(med(rs.map(r => r.sy)))}</b><span>vs same quarter last year</span></div>
       <div class="s"><small>Rose on results day</small><b>${mv.length ? Math.round(mv.filter(v => v > 0).length / mv.length * 100) + "%" : "–"}</b><span>of ${mv.length.toLocaleString("en-IN")} results</span></div>`;
   }
 
-  const shareText = r => `${r.n || r.s} results${r.rt ? ": " + r.rt : ""}` + (r.sy != null ? ` · Sales ${pct(r.sy)} YoY` : "") + (r.py != null ? ` · Profit ${pct(r.py)} YoY` : "") + " | Market Mint";
   function draw() {
     const sea = er.seasons[+seasonSel.value] || { rows: [] };
     stats(sea);
@@ -162,8 +155,7 @@ td .co{max-width:260px}
       <td>${n1(r.sales)}<span class="yo ${cls(r.sy)}">${r.sy == null ? "" : pct(r.sy) + " YoY"}</span>${MM.smallBase(r.sy)}</td>
       <td>${n1(r.pat)}<span class="yo ${cls(r.py)}">${r.py == null ? "" : pct(r.py) + " YoY"}</span>${MM.smallBase(r.py)}</td>
       <td>${r.opm == null ? "–" : r.opm.toFixed(1) + "%"}</td>
-      <td class="${cls(r.d1)}">${pct(r.d1)}</td><td class="${cls(r.mv)}">${pct(r.mv)}</td><td>${inr(r.p)}<span class="yo ${cls(r.c)}">${pct(r.c, 2)} today</span></td>
-      <td>${MM.shareBtn(r.url || new URL(stockUrl(r.s), location.href).href, shareText(r))}</td></tr>`).join("") || '<tr><td colspan="11" class="empty">No results match.</td></tr>';
+      <td class="${cls(r.d1)}">${pct(r.d1)}</td><td class="${cls(r.mv)}">${pct(r.mv)}</td><td>${inr(r.p)}<span class="yo ${cls(r.c)}">${pct(r.c, 2)} today</span></td></tr>`).join("") || '<tr><td colspan="10" class="empty">No results match these filters</td></tr>';
     const more = document.getElementById("more");
     more.hidden = rs.length <= st.shown;
     more.textContent = `Show more (${(rs.length - st.shown).toLocaleString("en-IN")} left)`;
@@ -189,7 +181,7 @@ td .co{max-width:260px}
    ["How the share price moved on the day of the result."],
    ["How the share price has moved since the result day."],
    ["Latest price and today's move."],
-   ["Share this result."]].forEach((t, i) => { const c = th[i]; if (c) c.title = t[0]; });
+].forEach((t, i) => { const c = th[i]; if (c) c.title = t[0]; });
   TT("#cvt", "Charts shows the 8-quarter trend chart. Normal shows the plain table with the grade column.");
   TT('#cvt [data-v="c"]', "Show the 8-quarter trend chart for every company."); TT('#cvt [data-v="n"]', "Plain table, with the grade column and no charts.");
   TT("#cvm", "What the chart shows: net profit or sales of each quarter.");

@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Disallow: /breakouts/data.json
-Sitemap: https://marketmiint.github.io/sitemap.xml

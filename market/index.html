@@ -8,92 +8,97 @@
 <meta name="description" content="Market health, over 90 NSE indices (broad, sector, theme and strategy) with their member stocks, and your own custom index.">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/nav.css?v=d74b52f0">
 <link rel="stylesheet" href="../assets/mm.css?v=4124c663">
 <style>
-.hero{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:16px 18px}
+.hero{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;padding:0 0 16px}
 .hero .light{font-size:18px}.hero .light i{width:14px;height:14px}
 .hs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.hs4 div{padding:12px 18px;border-right:1px solid var(--line)}.hs4 div:last-child{border-right:0}
-.hs4 small{display:block;color:var(--muted);font-size:12.5px}.hs4 b{font-size:19px;font-variant-numeric:tabular-nums}
+.hs4 div{padding:12px 0;border-right:1px solid var(--line)}.hs4 div:last-child{border-right:0}
+.hs4 small{display:block;color:var(--muted);font-size:13px}.hs4 b{font-size:19px;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.hs4{grid-template-columns:1fr 1fr}.hs4 div:nth-child(2){border-right:0}.hs4 div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-.chart{padding:8px}.chart svg{width:100%;height:auto;display:block}
-details.bd summary{cursor:pointer;padding:12px 18px;font-weight:600;font-size:14px;color:var(--mint-d);list-style:none}
+.chart{padding:8px 0}.chart svg{width:100%;height:auto;display:block}
+details.bd summary{cursor:pointer;padding:12px 0;font-weight:500;font-size:14px;color:var(--mint-d);list-style:none}
 details.bd summary::-webkit-details-marker{display:none}
-h2.sec{font-size:20px;margin:26px 0 10px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:16px}
-.icard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.icard:hover{border-color:var(--mint-d)}
-.icard.on{border-color:var(--mint-d);box-shadow:0 0 0 3px var(--acc-soft)}
 .icard .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.icard b{font-size:15px}.icard small{color:var(--muted);font-size:12.5px}
+.icard b{font-size:14px}.icard small{color:var(--muted);font-size:13px}
 .icard .nums{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
 .icard .nums b{font-size:16px;display:block}
-.icard.new{align-items:center;justify-content:center;border-style:dashed;color:var(--mint-d);font-weight:700;min-height:140px}
+.icard.new{align-items:center;justify-content:center;border-style:dashed;color:var(--mint-d);font-weight:500;min-height:0}
 #detail{scroll-margin-top:130px}
-.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
-.dh h3{margin:0;font-size:20px;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.dh .lv{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
-.dh .lv small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
-.rets{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}
+.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dh .lv{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.dh .lv small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.rets{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0 0}
 .rets span{background:var(--soft);border-radius:8px;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
 .rets b{margin-left:4px}
-.crow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px 0}
+.crow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0 0}
 .box2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
-.box2>div{padding:14px 18px}.box2>div:first-child{border-right:1px solid var(--line)}
+.box2>div{padding:16px 0}.box2>div:first-child{border-right:1px solid var(--line)}
 @media (max-width:760px){.box2{grid-template-columns:1fr}.box2>div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
 .sb{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:10px 0 8px;background:var(--soft)}
 .sb i{display:block;height:100%}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--muted)}
-.chips button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--soft)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-top:1px solid var(--line);background:var(--soft)}
 td input[type=checkbox]{width:16px;height:16px;accent-color:var(--mint-d)}
 /* builder */
 .dlg{position:fixed;inset:0;z-index:1500;background:rgba(15,23,42,.4);display:flex;align-items:flex-start;justify-content:center;padding:60px 12px;overflow:auto}
 .dlg[hidden]{display:none}
 .dlg .box{background:var(--card);color:var(--ink);border-radius:16px;width:min(620px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.dlg h3{margin:0;padding:16px 18px;border-bottom:1px solid var(--line);font-size:18px;display:flex;justify-content:space-between}
+.dlg h3{margin:0;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;display:flex;justify-content:space-between}
 .dlg h3 button{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
-.dlg .bd{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.dlg label{font-size:13px;font-weight:600;color:var(--muted)}
-.dlg input[type=text],.dlg input[type=search]{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;margin-top:5px}
+.dlg .bd{padding:16px 0;display:flex;flex-direction:column;gap:12px}
+.dlg label{font-size:13px;font-weight:500;color:var(--muted)}
+.dlg input[type=text],.dlg input[type=search]{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14px;margin-top:5px}
 .sel{display:flex;gap:6px;flex-wrap:wrap;min-height:40px;padding:8px;border:1px dashed var(--line);border-radius:10px}
-.sel span{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:3px 4px 3px 3px;font-size:13px;font-weight:600}
+.sel span{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:8px;padding:3px 4px 3px 3px;font-size:13px;font-weight:500}
 .sel button{border:0;background:var(--card);border-radius:50%;width:20px;height:20px;cursor:pointer;line-height:1;color:var(--muted)}
-.dlg .ft{display:flex;justify-content:space-between;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
+.dlg .ft{display:flex;justify-content:space-between;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
 .spark{display:block}
-.mtabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 18px 4px;border-top:1px solid var(--line)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:0 18px 12px}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0 4px;border-top:1px solid var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:0 0 12px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .bt{padding:0 18px 14px}.bt table td,.bt table th{text-align:right}.bt table td:first-child,.bt table th:first-child{text-align:left}
-.bt h4{margin:14px 0 8px;font-size:15px}
-.more a{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap;padding:16px 18px;color:inherit;text-decoration:none}
-.more a .muted{font-size:13.5px;flex:1 1 260px}
-.more a .go{color:var(--mint-d);font-weight:700;white-space:nowrap}
+.bt h4{margin:14px 0 8px;font-size:14px}
+.panel.more{padding:0 24px;border:1px solid var(--line);background:var(--card)}.panel.more:hover{text-decoration:none}
+.more a{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;padding:20px 0;color:inherit;text-decoration:none}
+.more a .muted{font-size:13px;flex:1 1 260px}
+.more a .go{color:var(--mint-d);font-weight:500;white-space:nowrap}
 .more a:hover .go{text-decoration:underline}
-.rets .rsl{margin-left:auto;align-self:center;font-size:13.5px;font-weight:600;color:var(--mint-d);white-space:nowrap}
+.rets .rsl{margin-left:auto;align-self:center;font-size:13px;font-weight:500;color:var(--mint-d);white-space:nowrap}
+.hs4 div:first-child{padding-left:0}.hs4 div:not(:first-child){padding-left:16px}.hs4 b{font:400 24px/32px var(--serif)}
+.igrid{gap:0 32px}
+.icard{background:none;border:0;border-top:1px solid var(--line);padding:16px 0;text-decoration:none;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-width:0}
+.icard:hover .t b{color:var(--mint-d)}.icard.on{border-top-color:var(--mint-d)}
+.icard.new{border:0;border-top:1px solid var(--line);align-items:flex-start;justify-content:flex-start;font-size:14px}
+.dh h3{font-size:24px}.dh .lv{font:400 28px/32px var(--serif)}
+.rets{gap:4px 20px}.rets span{background:none;padding:0}
+.box2>div:first-child{padding-right:32px}.box2>div:last-child{padding-left:32px}
+@media (max-width:760px){.box2>div:first-child{padding-right:0}.box2>div:last-child{padding-left:0}}
+.sb{height:8px;border-radius:4px}.acts{background:none}
+.dlg .box{border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.16)}.dlg h3,.dlg .bd,.dlg .ft{padding-left:20px;padding-right:20px}
+.dlg input[type=text],.dlg input[type=search]{border-radius:8px;height:40px}
 </style>
 </head>
 <body data-root="../">
 <script src="../assets/mm.js?v=70b54371"></script>
 <main class="wrap">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1 class="pt">Market</h1>
-    <span class="seg2"><a href="./" class="on">Health &amp; indices</a><a href="../valuation/">Valuation</a></span></div>
-  <p class="lead">Is it a good time to buy? The safety light, market breadth and a year of history, every NSE index, and your own custom index. To see which industries and indices are leading, open <a href="../strength/">Sector strength ›</a></p>
+  <div class="ptop"><h1 class="pt">Market</h1><span class="seg2 vt" aria-label="Market views"><a href="./" class="on">Health &amp; indices</a><a href="../valuation/">Valuation</a></span></div>
+  <p class="lead">The safety light, how many shares are rising, and every NSE index</p>
 
   <section class="panel" id="top"><div class="empty">Loading…</div></section>
 
-  <h2 class="sec" id="indices"><span>Indices</span>
+  <section class="panel" id="indices"><h2><span>Indices</span>
     <span class="seg2" id="grp"><button data-g="All">All</button><button data-g="Broad" class="on">Broad</button><button data-g="Sector">Sector</button><button data-g="Theme">Theme</button><button data-g="Strategy">Strategy</button><button data-g="Mine">My indices</button></span></h2>
-  <div class="fbar" style="padding:0 0 12px">
+  <div class="fbar">
     <input type="search" id="iq" placeholder="Find an index">
     <select id="isort" aria-label="Sort"><option value="">Default order</option><option value="1D">Best today</option><option value="1M">Best 1 month</option><option value="1Y">Best 1 year</option><option value="1W">Best 1 week</option><option value="3M">Best 3 months</option><option value="6M">Best 6 months</option><option value="-1M">Worst 1 month</option><option value="-6M">Worst 6 months</option><option value="-1Y">Worst 1 year</option><option value="n">Most stocks</option></select>
     <select id="irs" aria-label="Strength"><option value="">Any strength</option><option value="b1M">Beating Nifty 500 (1 month)</option><option value="b3M">Beating Nifty 500 (3 months)</option><option value="b6M">Beating Nifty 500 (6 months)</option><option value="b1Y">Beating Nifty 500 (1 year)</option><option value="l6M">Lagging Nifty 500 (6 months)</option><option value="u1M">Up in the last month</option><option value="d1M">Down in the last month</option></select>
     <select id="isz" aria-label="Size"><option value="">Any size</option><option value="s">Up to 20 stocks</option><option value="m">21 to 50 stocks</option><option value="l">Over 50 stocks</option></select>
   </div>
-  <div class="igrid" id="grid"></div>
+  <div class="igrid" id="grid"></div></section>
 
   <section class="panel" id="detail" hidden></section>
 
@@ -122,29 +127,29 @@ td input[type=checkbox]{width:16px;height:16px;accent-color:var(--mint-d)}
   // ---------------- market health
   const m = bo.market || d.market || {}, b = bo.breadth || {};
   MM.updated && MM.updated(bo.made || bo.date || d.made);
-  const word = { green: ["Green", "Strong market. Most stocks are above their averages."],
-                 amber: ["Amber", "Mixed market. Be choosy and keep positions smaller."],
-                 red: ["Red", "Weak market. Protect capital."] }[m.light] || ["–", ""];
+  const word = { green: ["Green", "Most shares are above their averages"],
+                 amber: ["Amber", "A mixed market, so be choosy and keep positions smaller"],
+                 red: ["Red", "A weak market, so protect your money"] }[m.light] || ["–", ""];
   // one-year charts (moved here from Breakout Desk so market health lives in one place)
   const niceStep = x => { const p = Math.pow(10, Math.floor(Math.log10(x || 1))), q = x / p; return (q < 1.5 ? 1 : q < 3.5 ? 2 : q < 7.5 ? 5 : 10) * p; };
   function line(series, o = {}) {
-    const W = innerWidth < 560 ? 420 : 900, H = o.h || 220, L = 4, R = 54, T = 10, B = 22, n = series[0].y.length;
+    const W = Math.max(320, Math.min(1312, (document.getElementById("top").clientWidth || 900) - (innerWidth < 760 ? 32 : 48))), H = innerWidth < 760 ? 220 : (o.h || 260), L = 4, R = 54, T = 10, B = 22, n = series[0].y.length;
     const all = series.flatMap(sr => sr.y).filter(v => v != null);
     let lo = o.lo ?? Math.min(...all), hi = o.hi ?? Math.max(...all);
     if (o.lo == null) { const p = (hi - lo) * .06; lo -= p; hi += p; }
     const X = i => L + i / (n - 1) * (W - L - R), Y = v => T + (hi - v) / (hi - lo || 1) * (H - T - B);
-    let s = `<svg viewBox="0 0 ${W} ${H}" font-family="Inter, sans-serif">`;
-    if (o.bands) o.bands.forEach((c, i) => { if (c) s += `<rect x="${X(i)}" y="${T}" width="${(W - L - R) / (n - 1) + .5}" height="${H - T - B}" fill="var(--${c === "green" ? "up" : c === "amber" ? "amber" : "down"})" opacity=".1"/>`; });
+    let s = `<svg viewBox="0 0 ${W} ${H}" font-family="Figtree, sans-serif">`;
+    if (o.bands) for (let i = 0, j; i < n; i = j) { const c = o.bands[i]; for (j = i + 1; j < n && o.bands[j] === c;) j++; if (c) s += `<rect x="${X(i)}" y="${T}" width="${X(Math.min(j, n - 1)) - X(i)}" height="${H - T - B}" fill="var(--${c === "green" ? "up" : c === "amber" ? "amber" : "down"})" opacity=".1"/>`; }
     const step = niceStep((hi - lo) / 4);
     for (let p = Math.ceil(lo / step) * step; p <= hi; p += step)
-      s += `<line x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${W - R + 6}" y="${Y(p) + 4}" font-size="11" fill="var(--muted)">${o.fmt ? o.fmt(p) : Math.round(p).toLocaleString("en-IN")}</text>`;
+      s += `<line x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${W - R + 6}" y="${Y(p) + 4}" font-size="12" fill="var(--muted)">${o.fmt ? o.fmt(p) : Math.round(p).toLocaleString("en-IN")}</text>`;
     if (o.mark != null) s += `<line x1="${L}" x2="${W - R}" y1="${Y(o.mark)}" y2="${Y(o.mark)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
     for (const sr of series) {
       if (sr.bars) { sr.y.forEach((v, i) => { const y0 = Y(0), y1 = Y(v); s += `<rect x="${X(i) - 1}" y="${Math.min(y0, y1)}" width="2" height="${Math.abs(y1 - y0)}" fill="${sr.col}" opacity=".8"/>`; }); continue; }
       let p = ""; sr.y.forEach((v, i) => { if (v != null) p += (p ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); });
       s += `<path d="${p}" fill="none" stroke="${sr.col}" stroke-width="${sr.w || 1.8}"/>`;
     }
-    if (o.dates) for (const i of [0, Math.round(n / 3), Math.round(2 * n / 3), n - 1]) s += `<text x="${X(i)}" y="${H - 5}" font-size="11" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="var(--muted)">${fmtDate(o.dates[i])}</text>`;
+    if (o.dates) for (const i of [0, Math.round(n / 3), Math.round(2 * n / 3), n - 1]) s += `<text x="${X(i)}" y="${H - 5}" font-size="12" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="var(--muted)">${fmtDate(o.dates[i])}</text>`;
     return s + "</svg>";
   }
   const CH = b.d && b.d.length > 2 ? {
@@ -158,11 +163,11 @@ td input[type=checkbox]{width:16px;height:16px;accent-color:var(--mint-d)}
       <span>${word[1]}${m.light_days ? ` <span class="muted">(${m.light_days} days in a row)</span>` : ""}</span>
       <span class="muted" style="margin-left:auto;font-size:13px">As of ${fmtDate(bo.date || ix.day)}</span></div>
     <div class="hs4">
-      <div><small>Rising / falling</small><b><span class="up">${m.adv ?? "–"}</span> / <span class="down">${m.dec ?? "–"}</span></b></div>
+      <div><small>Rising / falling</small><b><span class="up">${m.adv?.toLocaleString("en-IN") ?? "–"}</span> / <span class="down">${m.dec?.toLocaleString("en-IN") ?? "–"}</span></b></div>
       <div><small>52-week highs / lows</small><b>${m.highs ?? "–"} / ${m.lows ?? "–"}</b></div>
       <div><small>Above 50-day average</small><b>${m.breadth50 != null ? Math.round(m.breadth50 * 100) + "%" : "–"}</b></div>
       <div><small>Above 200-day average</small><b>${m.breadth200 != null ? Math.round(m.breadth200 * 100) + "%" : "–"}</b></div></div>
-    ${CH ? `<div class="mtabs chips" id="mct">${Object.entries(CH).map(([k, v], i) => `<button data-c="${k}" class="${i ? "" : "on"}">${v[0]}</button>`).join("")}<span class="muted" style="font-size:12.5px;align-self:center">· last 12 months</span></div>
+    ${CH ? `<div class="mtabs chips" id="mct">${Object.entries(CH).map(([k, v], i) => `<button data-c="${k}" class="${i ? "" : "on"}">${v[0]}</button>`).join("")}<span class="muted" style="font-size:13px;align-self:center;margin-left:auto">Last 12 months</span></div>
     <div class="chart" id="mch"></div><div class="legend" id="mlg"></div>` : ""}`;
   if (CH) {
     const drawCh = k => { document.getElementById("mch").innerHTML = CH[k][1](); document.getElementById("mlg").innerHTML = CH[k][2];
@@ -224,14 +229,14 @@ td input[type=checkbox]{width:16px;height:16px;accent-color:var(--mint-d)}
       list = list.slice().sort((a, b) => { const x = a.r[k], y = b.r[k]; if (x == null) return 1; if (y == null) return -1; return asc ? x - y : y - x; });
     }
     document.getElementById("grid").innerHTML = list.map(x => {
-      const o = x.official, last = x.line.slice(-126);
+      const o = x.official, last = x.line.slice(-252);
       return `<button class="icard ${state.sel && state.sel.id === x.id ? "on" : ""}" data-id="${esc(x.id)}">
         <span class="t"><span><b>${esc(x.name)}</b><small style="display:block">${x.n} stocks${x.mine ? " · yours" : ""}</small></span></span>
         <span class="nums"><span>${o ? `<b>${Number(o.close).toLocaleString("en-IN", { maximumFractionDigits: 0 })}</b><span class="${cls(o.chg)}">${pct(o.chg, 2)}</span>`
           : `<b>${pct(x.r["1D"], 2)}</b><span class="muted">today</span>`}</span>
           <span style="text-align:right">${spark(last)}<span class="${cls(x.r["1Y"])}">${pct(x.r["1Y"])} 1Y</span></span></span>
       </button>`;
-    }).join("") + `<button class="icard new" id="newIdx">＋ Create your own index</button>`;
+    }).join("") + `<button class="icard new" id="newIdx">Create your own index</button>`;
     document.querySelectorAll("#grid .icard[data-id]").forEach(el => el.onclick = () => open(list.find(x => x.id === el.dataset.id)));
     document.getElementById("newIdx").onclick = () => builder();
   }
@@ -255,14 +260,14 @@ td input[type=checkbox]{width:16px;height:16px;accent-color:var(--mint-d)}
     const mem = x.syms.map(sy => by[sy]).filter(Boolean)
       .sort((a, b2) => (b2.m || 0) - (a.m || 0));
     el.innerHTML = `<div class="dh"><h3>${esc(x.name)} </h3>
-        <div class="lv">${o ? Number(o.close).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + ` <span class="${cls(o.chg)}" style="font-size:15px">${pct(o.chg, 2)}</span><small>Official level · ${fmtDate(ix.day)}</small>`
+        <div class="lv">${o ? Number(o.close).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + ` <span class="${cls(o.chg)}" style="font-size:14px">${pct(o.chg, 2)}</span><small>Official level · ${fmtDate(ix.day)}</small>`
           : `${x.line[x.line.length - 1].toFixed(2)}<small>Equal-weight line, 100 a year ago</small>`}</div></div>
       <div class="rets">${Object.entries(x.r).map(([k, v]) => `<span>${k}<b class="${cls(v)}">${pct(v)}</b></span>`).join("")}${x.mine ? "" : `<a class="rsl" href="../strength/?t=idx&k=${encodeURIComponent(x.id)}">See its RS Score ›</a>`}</div>
       <div class="crow"><b style="font-size:14px">Equal-weight line of its ${x.n} stocks</b>
         <span class="seg2" id="rng">${["1M", "3M", "6M", "1Y"].map(r => `<button data-r="${r}" class="${r === dt.range ? "on" : ""}">${r}</button>`).join("")}</span></div>
       <div class="chart">${lineChart(pts, { id: "ixg",
         labels: [[0, ""], [pts.length - 1, fmtDate(ix.day)]] })}</div>
-      <p class="muted" style="margin:0;padding:10px 18px;font-size:12.5px;border-top:1px solid var(--line)">Rising <b class="up">${x.adv ?? "–"}</b> · Falling <b class="down">${x.dec ?? "–"}</b> today</p>
+      <p class="muted" style="margin:0;padding:8px 0;font-size:13px;border-top:1px solid var(--line)">Rising <b class="up">${x.adv?.toLocaleString("en-IN") ?? "–"}</b> · Falling <b class="down">${x.dec?.toLocaleString("en-IN") ?? "–"}</b> today</p>
       <div class="tscroll"><table><thead><tr><th style="width:30px"><input type="checkbox" id="all" aria-label="Select all"></th><th style="text-align:left">Company</th><th>Price</th><th>Day</th><th>1 yr</th></tr></thead>
         <tbody>${mem.map(r => `<tr><td><input type="checkbox" class="pick" value="${esc(r.s)}"></td><td style="text-align:left">${co(r.s, r.n, r.lg, `${esc(r.s)} · ${crs(r.m)}`)}</td>
           <td>${inr(r.p)}</td><td class="${cls(r.c)}">${pct(r.c, 2)}</td><td class="${cls(r.r1y)}">${pct(r.r1y)}</td></tr>`).join("") || '<tr><td colspan="5" class="empty">No stocks in this group.</td></tr>'}</tbody></table></div>
@@ -298,12 +303,12 @@ td input[type=checkbox]{width:16px;height:16px;accent-color:var(--mint-d)}
   }
   MM.attachSearch(document.getElementById("cadd"), r => { if (!cur.syms.includes(r.s) && cur.syms.length < 40) cur.syms.push(r.s); drawSel(); });
   document.getElementById("csel").onclick = e => { const bb = e.target.closest("button[data-s]"); if (bb) { cur.syms = cur.syms.filter(s => s !== bb.dataset.s); drawSel(); } };
-  const close = () => { dlg.hidden = true; };
+  const close = () => { dlg.hidden = true; document.getElementById("need2")?.remove(); };
   document.getElementById("dlgX").onclick = close; document.getElementById("ccan").onclick = close;
   dlg.onclick = e => { if (e.target === dlg) close(); };
-  document.getElementById("csave").onclick = async () => {
+  document.getElementById("csave").onclick = async e => {
     cur.name = document.getElementById("cname").value.trim() || "My index";
-    if (cur.syms.length < 2) { alert("Add at least 2 stocks."); return; }
+    if (cur.syms.length < 2) { if (!document.getElementById("need2")) e.target.parentElement.insertAdjacentHTML("afterbegin", `<span id="need2" role="alert" style="color:var(--down);font-size:13px;margin-right:auto;align-self:center">Add at least 2 stocks</span>`); return; }
     const mine = loadMine().filter(c => c.id !== cur.id); mine.unshift({ id: cur.id, name: cur.name, syms: cur.syms }); saveMine(mine);
     close(); state.g = "Mine"; await drawGrid();
     const built = await buildCustom(cur); open(built);

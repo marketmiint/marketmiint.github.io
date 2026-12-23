@@ -118,7 +118,12 @@
     const q = (L.o && L.o[sym]) || (INDICES[sym] && INDICES[sym][1] && L.io && L.io[INDICES[sym][1]]);   // [open, high, low, volume]
     const day = q ? { o: q[0], h: Math.max(q[1], p), l: Math.min(q[2], p), c: p, v: q[3] || 0, live: true } : null;
     if (t === last.t) { if (day && last.live) Object.assign(last, day); else { last.c = p; last.h = Math.max(last.h, p); last.l = Math.min(last.l, p); } }
-    else D.d.push(Object.assign({ t }, day || { o: last.c, h: Math.max(last.c, p), l: Math.min(last.c, p), c: p, v: 0, live: true }));
+    else {
+      // split or bonus day: bring older candles to the new price scale
+      const k = lv[1] != null && t - last.t <= 5 ? p / (1 + lv[1] / 100) / last.c : 1;
+      if (Math.abs(k - 1) > 0.15) for (const c of D.d) { c.o *= k; c.h *= k; c.l *= k; c.c *= k; if (c.v) c.v = Math.round(c.v / k); }
+      D.d.push(Object.assign({ t }, day || { o: last.c, h: Math.max(last.c, p), l: Math.min(last.c, p), c: p, v: 0, live: true }));
+    }
     return L;
   }
 
@@ -131,40 +136,40 @@
 .mmc{position:fixed;inset:0;z-index:3000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
 .mmc[hidden]{display:none}
 .mmv{background:var(--card,#fff);color:var(--ink,#111827);display:flex;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-.mmc .mmv{border-radius:16px;width:min(1200px,100%);height:min(820px,96vh);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mmc .mmv{border-radius:16px;width:min(1200px,100%);height:min(820px,96vh);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .mmv.inl{height:470px;border-radius:inherit}
 .mmv .hd{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line,#e8eaef);flex-wrap:wrap}
-.mmv .nm{font-weight:800;font-size:17px;line-height:1.2}.mmv .nm small{display:block;font-weight:500;font-size:12.5px;color:var(--muted,#6b7280)}
+.mmv .nm{font-weight:500;font-size:17px;line-height:1.2}.mmv .nm small{display:block;font-weight:500;font-size:12.5px;color:var(--muted,#6b7280)}
 .mmv .px{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}.mmv .px b{font-size:19px}.mmv .px small{display:block;font-size:12px;color:var(--muted,#6b7280)}
 .mmv .x{border:0;background:var(--soft,#f3f5f8);width:34px;height:34px;border-radius:10px;font-size:20px;cursor:pointer;color:var(--ink,#111827)}
 .mmv .tb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line,#e8eaef);font-size:13px}
-.mmv .seg{display:inline-flex;background:var(--soft,#f3f5f8);border-radius:9px;padding:2px}
-.mmv .seg button,.mmv .tg{border:0;background:none;padding:5px 10px;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;color:var(--muted,#6b7280)}
-.mmv .seg button.on{background:var(--card,#fff);color:var(--ink,#111827);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.mmv .tg{border:1px solid var(--line,#e8eaef);display:inline-flex;align-items:center;gap:6px}.mmv .tg i{width:12px;height:3px;border-radius:2px;display:inline-block}
+.mmv .seg{display:inline-flex;gap:4px;background:none;border:0;padding:0}
+.mmv .seg button,.mmv .tg{border:0;background:none;padding:6px 10px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer;color:var(--muted,#6b7280)}
+.mmv .seg button.on{background:var(--soft);color:var(--ink);box-shadow:none}.mmv.inl .tb,.mmv.inl .lg{padding-left:0;padding-right:0}.mmv.inl .tb{border-bottom:0;gap:8px 16px}
+.mmv .tg{border:0;padding:6px 0;display:inline-flex;align-items:center;gap:6px}.mmv .tg i{width:12px;height:3px;border-radius:2px;display:inline-block}
 .mmv .tg.off{opacity:.45}
 .mmv a.xp{text-decoration:none;font-size:13px}.mmv .hd .xp{margin-left:0}
-.mmv .xp{margin-left:auto;border:1px solid var(--line,#e8eaef);background:var(--card,#fff);color:var(--ink,#111827);padding:5px 11px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.mmv .xp{margin-left:auto;border:1px solid var(--line,#e8eaef);background:var(--card,#fff);color:var(--ink,#111827);padding:5px 11px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
 .mmv .lg{padding:6px 16px;font-size:12.5px;color:var(--muted,#6b7280);font-variant-numeric:tabular-nums;min-height:18px}
-.mmv .lg b{color:var(--ink,#111827);font-weight:600}
+.mmv .lg b{color:var(--ink,#111827);font-weight:500}
 .mmv .cv{position:relative;flex:1;min-height:0}
 .mmv .cv .ov{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
-.mmv .cv .bb{position:absolute;border:1.5px dashed #3b8a4c;background:rgba(59,138,76,.07);border-radius:3px}
-.mmv .cv .bb span{position:absolute;left:4px;bottom:-18px;font-size:11px;font-weight:700;color:#3b8a4c}
+.mmv .cv .bb{position:absolute;border:1.5px dashed #2f9470;background:rgba(47,148,112,.07);border-radius:3px}
+.mmv .cv .bb span{position:absolute;left:4px;bottom:-18px;font-size:11px;font-weight:500;color:#2f9470}
 .mmv .cv .bb.old{border-color:rgba(107,114,128,.6);background:rgba(107,114,128,.05)}.mmv .cv .bb.old span{color:#6b7280}
 .mmv .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted,#6b7280);font-size:14px}
 .mmv .ft{padding:6px 16px 10px;font-size:11.5px;color:var(--muted,#6b7280)}
 @media (max-width:700px){.mmc{padding:0}.mmc .mmv{border-radius:0;height:100%}.mmv .hd{gap:8px;padding:10px 12px}.mmv .nm{flex:1;min-width:0}
   .mmv .px{order:3;margin-left:0;text-align:left;width:100%}.mmv .px b{font-size:17px}.mmv .px small{display:inline;margin-left:6px}
-  .mmv .tb{gap:4px;padding:6px 12px}.mmv .seg button{padding:5px 7px}.mmv .tg{padding:4px 8px}.mmv .lg{padding:4px 12px}.mmc .ft{display:none}
+  .mmv .tb{gap:4px;padding:6px 12px}.mmv .seg button{padding:6px 7px}.mmv .lg{padding:4px 12px}.mmc .ft{display:none}
   .mmv.inl{height:420px}.mmv.inl .tg[data-m="lv"]{display:none}}`;
     document.head.appendChild(st);
   }
   const TB = `<div class="tb"><span class="seg rr">${["1M", "3M", "6M", "1Y", "2Y", "5Y", "Max"].map(r => `<button data-r="${r}">${r}</button>`).join("")}</span>
         <span class="seg ii"><button data-i="d">Daily</button><button data-i="w">Weekly</button></span>
-        <button class="tg" data-m="50"><i style="background:#2563eb"></i><span>50-day</span></button>
-        <button class="tg" data-m="200"><i style="background:#d97706"></i><span>200-day</span></button>
-        <button class="tg" data-m="lv"><i style="background:#3b8a4c"></i>Events</button>XP</div>
+        <button class="tg" data-m="50"><i style="background:#5a8fb0"></i><span>50-day</span></button>
+        <button class="tg" data-m="200"><i style="background:#c99a4b"></i><span>200-day</span></button>
+        <button class="tg" data-m="lv"><i style="background:#2f9470"></i>Events</button>XP</div>
       <div class="lg"></div>
       <div class="cv"><div class="ov"></div><div class="msg">Loading chart…</div></div>`;
   const prefs = () => { let p = {}; try { p = JSON.parse(localStorage.getItem("mmc") || "{}"); } catch (e) {} delete p.i;
@@ -184,9 +189,9 @@
     el.className = "mmc"; el.hidden = true;
     el.innerHTML = `<div class="mmv" role="dialog" aria-modal="true" aria-label="Price chart">
       <div class="hd"><div class="nm"></div><div class="px"></div>
-        <a class="xp ck" href="#" target="_blank" rel="noopener" title="Open in the Charts page: drawing tools, indicators, all events">Open in Charts ↗</a><button class="x fs" title="Full screen" aria-label="Full screen" style="font-size:16px">⤢</button><button class="x cl" aria-label="Close">×</button></div>
+        <a class="xp ck" href="#" target="_blank" rel="noopener" title="Open in the Charts page: drawing tools, indicators, all events">Open in Charts</a><button class="x fs" title="Full screen" aria-label="Full screen" style="font-size:16px">⤢</button><button class="x cl" aria-label="Close">×</button></div>
       ${TB.replace("XP", "")}
-      <div class="ft">Daily candles back to listing (or as far as Yahoo has). Today's candle follows the live price (a few minutes behind). For learning and research, not advice.</div></div>`;
+      <div class="ft">Daily candles back to listing (or as far as Yahoo has). Today's candle follows the live price (a few minutes behind).</div></div>`;
     document.body.appendChild(el);
     const v = { root: el.querySelector(".mmv"), modal: true, chart: null, st: prefs() };
     const close = () => { el.hidden = true; document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (v.chart) { v.chart.remove(); v.chart = null; } };
@@ -242,7 +247,7 @@
   // inline chart inside a page element (stock pages). opt as for open(); the ⤢ button opens the same chart in the popup.
   async function mount(el, opt) {
     style();
-    el.innerHTML = `<div class="mmv inl">${TB.replace("XP", `<a class="xp" href="${ROOT}charts/?${encodeURIComponent(opt.sym)}" target="_blank" rel="noopener" title="Drawing tools, indicators, every order, result, split and bonus">Open in Charts ↗</a>`)}</div>`;
+    el.innerHTML = `<div class="mmv inl">${TB.replace("XP", `<a class="xp" href="${ROOT}charts/?${encodeURIComponent(opt.sym)}" target="_blank" rel="noopener" title="Drawing tools, indicators, every order, result, split and bonus">Open in Charts</a>`)}</div>`;
     const v = { root: el.querySelector(".mmv"), modal: false, chart: null, st: prefs() };
     views.push(v);
     return start(v, opt);
@@ -266,8 +271,8 @@
     const cs = chart.addSeries(LW.CandlestickSeries, { upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineColor: mut });
     const vs = chart.addSeries(LW.HistogramSeries, { priceScaleId: "vol", priceFormat: { type: "volume" }, lastValueVisible: false, priceLineVisible: false });
     chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
-    const m50 = chart.addSeries(LW.LineSeries, { color: "#2563eb", lineWidth: 1.5, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
-    const m200 = chart.addSeries(LW.LineSeries, { color: "#d97706", lineWidth: 1.5, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
+    const m50 = chart.addSeries(LW.LineSeries, { color: "#5a8fb0", lineWidth: 1.5, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
+    const m200 = chart.addSeries(LW.LineSeries, { color: "#c99a4b", lineWidth: 1.5, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
     let rows = [], plines = [], markers = null;
 
     const fill = () => {
@@ -284,12 +289,12 @@
       plines.forEach(p => cs.removePriceLine(p)); plines = [];
       if (st.lv) for (const l of opt.lines || []) {
         if (l.price == null) continue;
-        plines.push(cs.createPriceLine({ price: l.price, color: l.kind === "stop" ? dn : l.kind === "entry" ? ink : "#3b8a4c", lineWidth: 1,
+        plines.push(cs.createPriceLine({ price: l.price, color: l.kind === "stop" ? dn : l.kind === "entry" ? ink : "#2f9470", lineWidth: 1,
           lineStyle: l.kind === "stop" ? LW.LineStyle.Dotted : LW.LineStyle.Dashed, axisLabelVisible: true, title: l.title || "" }));
       }
       const mk = st.lv ? (opt.marks || []).map(m => { const t = snap(dayNum(m.date)); return t == null ? null : {
         time: dayStr(t), position: m.kind === "up" ? "belowBar" : "aboveBar", shape: m.kind === "up" ? "arrowUp" : "circle",
-        color: m.kind === "up" ? up : m.kind === "order" ? "#1f6fd1" : m.kind === "split" ? "#7c3aed" : "#c98a0c", text: m.kind === "up" ? m.text || "" : "", size: m.kind === "up" ? 1 : 0.6 }; }).filter(Boolean)
+        color: m.kind === "up" ? up : m.kind === "order" ? "#5a8fb0" : m.kind === "split" ? "#8a86b8" : "#c99a4b", text: m.kind === "up" ? m.text || "" : "", size: m.kind === "up" ? 1 : 0.6 }; }).filter(Boolean)
         .sort((a, b) => a.time.localeCompare(b.time)) : [];
       if (markers) markers.setMarkers(mk); else markers = LW.createSeriesMarkers(cs, mk);
       head(L);
@@ -302,8 +307,8 @@
       const last = D.d[D.d.length - 1], prev = D.d[D.d.length - 2];
       const ch = prev ? (last.c / prev.c - 1) * 100 : null;
       const lv = L && last.t === dayNum(L.t.slice(0, 10)) && MM.liveOpen && MM.liveOpen(L);
-      q(".px").innerHTML = `<b>${inr(last.c)}</b> <span style="color:${ch >= 0 ? up : dn};font-weight:700">${ch == null ? "" : (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%"}</span>
-        <small>${lv ? `<span style="color:${up};font-weight:700">● Live</span> · ${L.t.slice(11, 16)}` : "Close of " + fmtD(last.t)}</small>`;
+      q(".px").innerHTML = `<b>${inr(last.c)}</b> <span style="color:${ch >= 0 ? up : dn};font-weight:500">${ch == null ? "" : (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%"}</span>
+        <small>${lv ? `<span style="color:${up};font-weight:500">● Live</span> · ${L.t.slice(11, 16)}` : "Close of " + fmtD(last.t)}</small>`;
     };
     // no hover: show the whole selected range (first open, highest high, lowest low, last close, total volume); hover: that candle
     const rangeAgg = () => {
@@ -318,7 +323,7 @@
         <span style="color:${x.c >= x.o ? up : dn}">${x.o ? (x.c >= x.o ? "+" : "") + ((x.c / x.o - 1) * 100).toFixed(2) + "%" : ""}</span> · Vol <b>${vol(x.v)}</b>` : `${fmtD(x.t)}${st.i === "w" ? " (week)" : ""} · O <b>${inr(x.o)}</b> H <b>${inr(x.h)}</b> L <b>${inr(x.l)}</b> C <b>${inr(x.c)}</b>
         <span style="color:${x.c >= x.o ? up : dn}">${x.o ? ((x.c / x.o - 1) * 100).toFixed(2) + "%" : ""}</span> · Vol <b>${x.live ? "–" : vol(x.v)}</b>`
         + (x.agg ? "" : st.lv ? (opt.marks || []).filter(m => m.kind !== "up" && snap(dayNum(m.date)) === x.t)
-          .map(m => ` · <b style="color:${m.kind === "order" ? "#1f6fd1" : m.kind === "split" ? "#7c3aed" : "#c98a0c"}">${esc(m.text || m.kind)}</b>`).join("") : ""); };
+          .map(m => ` · <b style="color:${m.kind === "order" ? "#5a8fb0" : m.kind === "split" ? "#8a86b8" : "#c99a4b"}">${esc(m.text || m.kind)}</b>`).join("") : ""); };
     // base boxes (drawn over the chart, follow zoom and scroll)
     // Breakout Desk sends bases cut to its ~150-day window: a base that began earlier starts at the window's first day while
     // its low comes from the whole base. Rebuild from our full history: start = the peak that began the base, bottom = the

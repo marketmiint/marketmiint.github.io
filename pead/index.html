@@ -8,35 +8,33 @@
 <meta name="description" content="Companies that announced very good results recently and whose share price may still have room to move. Rated 0 to 100.">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/nav.css?v=d74b52f0">
 <link rel="stylesheet" href="../assets/mm.css?v=4124c663">
 <style>
-.sc{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:30px;border-radius:9px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:#fff}
-.stt{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
-.stt.fresh{background:#dff3e8;color:#0b6a3b}.stt.pullback{background:#e3ebfb;color:#2a46a8}.stt.holding{background:#eef1f4;color:#4a5560}.stt.running{background:#fdecd5;color:#9a5a08}.stt.faded{background:#fbe0de;color:#9b2a22}
-:root[data-theme="dark"] .stt.fresh{background:#14392a;color:#7fdcab}:root[data-theme="dark"] .stt.pullback{background:#1d2a52;color:#9db2ff}:root[data-theme="dark"] .stt.holding{background:#262c33;color:#b7c0ca}:root[data-theme="dark"] .stt.running{background:#4a3414;color:#f3c37e}:root[data-theme="dark"] .stt.faded{background:#4a1f1b;color:#f0a39c}
-.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
-.chips button:hover{border-color:var(--mint-d)}.chips button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.how3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0}
-.how3>div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
-.how3 b{display:block;margin-bottom:3px;font-size:15px}
-.how3 .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--mint-d);color:#fff;font-size:12.5px;font-weight:700;align-items:center;justify-content:center;margin-right:6px}
+.how3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0;padding:16px 0}
+.how3 b{display:block;margin-bottom:3px;font-size:14px}
 table.pd td,table.pd th{vertical-align:middle}
-table.pd td.say{text-align:left;white-space:normal;min-width:200px;max-width:300px;font-size:14px;line-height:1.5}
-table.pd td.say span{color:var(--muted);display:block;font-size:12.5px}
+table.pd th:nth-child(n+4):nth-child(-n+6){text-align:left}table.pd :is(td,th):not(:first-child){padding-left:8px}table.pd :is(td,th):not(:last-child){padding-right:8px}table.pd td:first-child{max-width:232px}table.pd :is(td,th):nth-child(3){text-align:left}
+table.pd td.say{text-align:left;white-space:normal;min-width:200px;max-width:260px;font-size:14px;line-height:20px}
+table.pd td.say span{color:var(--muted);display:block;font-size:13px}
 table.pd td.mv{text-align:left;white-space:nowrap}table.pd td.mv b{font-size:16px;font-variant-numeric:tabular-nums}
-.mu{color:var(--muted);font-size:12px;display:block}
+.mu{color:var(--muted);font-size:13px;display:block}
 .ev td:not(:first-child),.ev th:not(:first-child){text-align:right;white-space:nowrap}
-.warn{background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 0;font-size:14px;line-height:1.6}
-.legend2{font-size:13.5px;line-height:1.9;color:var(--muted)}
+.legend2{font-size:13px;line-height:1.9;color:var(--muted)}
+.sc{font:400 22px/28px var(--serif);font-variant-numeric:tabular-nums}
+.stt{font-weight:500;color:var(--muted);white-space:nowrap}
+.stt.fresh{color:var(--up)}.stt.pullback{color:var(--teal)}
+.stt.running{color:var(--amber)}.stt.faded{color:var(--down)}
+.how3{gap:16px 32px}.how3>div{line-height:20px}.how3 .n{color:var(--muted);margin-right:8px;font-weight:400}
+.warn{margin:0 0 12px;line-height:20px;color:var(--muted)}
 </style>
 </head>
 <body data-root="../">
 <script src="../assets/mm.js?v=70b54371"></script>
 <main class="wrap">
-  <div class="top" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1 class="pt" style="margin:0">Good results, price still near its jump</h1><span id="views"></span></div>
-  <p class="lead">Companies that announced very good profits recently. After good news, a share price sometimes keeps rising for a few weeks (experts call this "PEAD"). This page lists those companies so you can look closer. It is a list to study, not a tip to buy.</p>
+  <div class="ptop"><h1 class="pt">Good results, price still near its jump</h1><span id="views"></span></div>
+  <p class="lead">Companies with very good recent profits. A share price sometimes keeps rising for a few weeks after good news, a pattern called PEAD</p>
 
   <section class="panel">
     <h2><span>How to use this page</span></h2>
@@ -105,7 +103,6 @@ table.pd td.mv{text-align:left;white-space:nowrap}table.pd td.mv b{font-size:16p
   $("leg").innerHTML = Object.keys(W).map(k => `<span class="stt ${k}">${W[k]}</span> ${H[k]}`).join("<br>");
 
   const word = v => v == null ? "" : (v > 0 ? "up " : "down ") + Math.abs(v).toFixed(1) + "%";
-  const col = s => s >= 85 ? "#0f8f55" : s >= 70 ? "#3f9d6a" : s >= 55 ? "#d19a2a" : "#b8bec7";
   function sentence(r) {
     const g = r.py != null && r.py > 0 ? `Profit grew ${Math.round(r.py)}% compared with last year` : r.sy != null ? `Sales grew ${Math.round(r.sy)}% compared with last year` : "Strong results";
     const a = r.d1 >= 0.5 ? `The price rose ${r.d1.toFixed(1)}% the day after.` : r.d1 <= -0.5 ? `The price fell ${Math.abs(r.d1).toFixed(1)}% the day after.` : "The price barely moved the day after.";
@@ -117,14 +114,14 @@ table.pd td.mv{text-align:left;white-space:nowrap}table.pd td.mv b{font-size:16p
     const c = r.sp || []; if (c.length < 3) return "";
     const w = 150, h = 48, pd = 4, lo = Math.min(...c), hi = Math.max(...c), n = c.length - 1;
     const X = i => pd + i / n * (w - 2 * pd), Y = v => pd + (1 - (v - lo) / (hi - lo || 1)) * (h - 2 * pd);
-    const base = c[r.si], up = c[n] >= base, col = up ? "#0f8f55" : "#d9473f";
+    const base = c[r.si], up = c[n] >= base, col = up ? "var(--up)" : "var(--down)";
     const pts = c.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ");
     const after = c.slice(r.si).map((v, i) => X(r.si + i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ");
     return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Price chart since results" style="display:block"><title>Grey: before the results. Coloured: since the results (${up ? "up" : "down"} ${Math.abs((c[n] / base - 1) * 100).toFixed(1)}%). Dashed line: the day after the results.</title>
       <rect x="${X(r.si)}" y="0" width="${w - X(r.si)}" height="${h}" fill="${col}" opacity=".07"/>
-      <line x1="${X(0)}" x2="${w - pd}" y1="${Y(base)}" y2="${Y(base)}" stroke="#9aa3ad" stroke-width="1" stroke-dasharray="2 3"/>
-      <line x1="${X(r.si)}" x2="${X(r.si)}" y1="0" y2="${h}" stroke="#9aa3ad" stroke-width="1" stroke-dasharray="3 3"/>
-      <polyline points="${pts}" fill="none" stroke="#9aa3ad" stroke-width="1.6" stroke-linejoin="round"/>
+      <line x1="${X(0)}" x2="${w - pd}" y1="${Y(base)}" y2="${Y(base)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="${X(r.si)}" x2="${X(r.si)}" y1="0" y2="${h}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+      <polyline points="${pts}" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linejoin="round"/>
       <polyline points="${after}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
       <circle cx="${X(n)}" cy="${Y(c[n])}" r="3" fill="${col}"/></svg>`;
   }
@@ -135,7 +132,7 @@ table.pd td.mv{text-align:left;white-space:nowrap}table.pd td.mv b{font-size:16p
     $("cnt").textContent = rs.length.toLocaleString("en-IN") + " companies";
     $("tb").innerHTML = rs.slice(0, st.shown).map(r => `<tr>
       <td>${co(r.s, r.n, r.lg, `${esc(r.s)} · ${crs(r.m)}`)}</td>
-      <td><span class="sc" style="background:${col(r.score)}">${r.score}</span></td>
+      <td><span class="sc">${r.score}</span></td>
       <td class="chc">${mini(r)}</td>
       <td class="mv"><b class="${cls(r.d1)}">${r.d1 == null ? "–" : pct(r.d1)}</b><span class="mu">day after results</span></td>
       <td class="mv"><b class="${cls(r.since)}">${r.since == null ? "–" : pct(r.since)}</b><span class="mu">${r.days} sessions later, now</span></td>
