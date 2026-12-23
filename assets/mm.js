@@ -263,6 +263,9 @@
       <label class="hs">${svg(I.srch, 16)}<input type="search" placeholder="Search stocks" autocomplete="off" aria-label="Search stocks"></label></div>`;
     document.body.prepend(h);
     attachSearch(h.querySelector(".hs input"));
+    // account sync (watchlists, alerts, Telegram). Wait for the whole page: a page with its own mmsync.js tag must not also get an old cached copy
+    const addSync = () => { if (!window.MMSync && !document.querySelector('script[src*="mmsync.js"]')) { const sc = document.createElement("script"); sc.src = ROOT + "assets/mmsync.js"; document.head.appendChild(sc); } };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSync); else addSync();
     // phone bottom bar: 4 main sections + More
     const main = TABS.slice(0, 4), rest = TABS.slice(4);
     const b = document.createElement("nav");
