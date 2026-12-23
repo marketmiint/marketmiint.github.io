@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>IPO register</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>IPOwise</title>
 <style>
 :root{--bg:#fbfaf7;--paper:#fff;--ink:#1a1b1e;--mute:#5f6168;--line:#e2dfd7;--soft:#f2f0ea;--accent:#1d4e89;--good:#0f6b3c;--warn:#8a5300;--bad:#b3261e;--head:Charter,'Iowan Old Style',Georgia,serif;--body:'Avenir Next','Segoe UI',system-ui,sans-serif;--rad:4px}
 *{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}
@@ -86,7 +86,7 @@ function list(){
  const all=DATA.ipos,counts=TAGS.map(t=>[...t,all.filter(o=>o[t[0]]===NOW).length]).filter(t=>t[3]);
  const rows=sorted(all.filter(o=>DUE?o[DUE]===NOW:F==='all'||state(o)===F));
  const labels={open:'Opens',close:'Closes'};
- return head('IPO register',`<p class="stamp">Updated ${fmtStamp(DATA.updated)}</p>`)+warnings()+
+ return head('IPOwise',`<p class="stamp">Updated ${fmtStamp(DATA.updated)}</p>`)+warnings()+
  `<div class="today">${counts.map(([k,n,c,v])=>`<button data-due="${k}" aria-pressed="${DUE===k}" style="--c:${c}"><b>${v}</b> ${n.toLowerCase()}</button>`).join('')||'<p>Nothing opens, closes, allots or lists today</p>'}</div>
  <div class="tabs" role="group" aria-label="Show">${[['all','All'],['open','Open'],['soon','Upcoming'],['closed','Closed'],['listed','Listed']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${!DUE&&F===k}">${n} (${all.filter(o=>k==='all'||state(o)===k).length})</button>`).join('')}</div>
  <label id="sorter">Sort by <select id="sort"><option value="now">What matters today</option>${COLS.map(([n,k])=>`<option value="${k}" ${K===k?'selected':''}>${n}</option>`).join('')}</select><button data-flip aria-label="Reverse the order">${D>0?'▲':'▼'}</button></label>
@@ -110,7 +110,7 @@ function detail(o){
  sec('Company',dl([['Industry',o.sector?esc(o.sector):dash(late)],['Registrar (allotment)',o.registrar?esc(o.registrar):dash(late)],['Lead manager',o.lead?esc(o.lead.join(', ')):dash(late)],['Prospectus',o.rhp&&/^https:/.test(o.rhp)?`<a href="${esc(o.rhp)}" target="_blank" rel="noopener">Open the file</a>`:dash(late)]]))+
  '</div><p class="small">To change the verdict, edit or delete the post in your IPO channel. It changes here at the next update</p>'}
 let back=0;
-function draw(){if(!DATA)return;const id=location.hash.slice(1),o=DATA.ipos.find(i=>slug(i)===id);m.innerHTML=o?detail(o):list();document.title=o?o.name+' IPO':'IPO register'}
+function draw(){if(!DATA)return;const id=location.hash.slice(1),o=DATA.ipos.find(i=>slug(i)===id);m.innerHTML=o?detail(o):list();document.title=o?o.name+' IPO':'IPOwise'}
 async function load(){try{const r=await fetch(SRC+'?t='+Math.floor(Date.now()/3e5));if(!r.ok)throw 0;DATA=await r.json();draw()}
  catch(e){if(!DATA)m.innerHTML='<p class="note" role="alert">The IPO list could not be loaded. Check your internet and try again</p><p class="small"><button data-retry>Try again</button></p>'}}
 addEventListener('click',e=>{const tip=e.target.closest('[data-tip]');document.querySelector('.tip')?.remove();
