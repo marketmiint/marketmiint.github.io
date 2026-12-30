@@ -173,10 +173,7 @@ document.addEventListener("click", e => {
   draw();
 });
 $("#q").addEventListener("input", e => { st.q = e.target.value.trim().toLowerCase(); draw(); });
-loadData().then(() => { $("#season").addEventListener("change", draw); draw(); }).catch(() => {
-  $("#asof").textContent = "–"; $("#asof").title = "The results data did not load.";
-  $("#secs").innerHTML = '<div class="panel empty" role="alert">The heatmap data did not load. Check your internet and <a href="">try again</a>.</div>';
-});
+loadData().then(() => { $("#season").addEventListener("change", draw); draw(); });
 </script>
 </main><style>
 .tool,.ctl,.ctl2{gap:12px!important}
