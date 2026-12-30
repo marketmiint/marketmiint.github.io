@@ -162,7 +162,7 @@
 @media (max-width:700px){.mmc{padding:0}.mmc .mmv{border-radius:0;height:100%}.mmv .hd{gap:8px;padding:10px 12px}.mmv .nm{flex:1;min-width:0}
   .mmv .px{order:3;margin-left:0;text-align:left;width:100%}.mmv .px b{font-size:17px}.mmv .px small{display:inline;margin-left:6px}
   .mmv .tb{gap:4px;padding:6px 12px}.mmv .seg button{padding:6px 7px}.mmv .lg{padding:4px 12px}.mmc .ft{display:none}
-  .mmv.inl{height:420px}.mmv.inl .tg[data-m="lv"]{display:none}}`;
+  .mmv.inl{height:auto}.mmv.inl .cv{flex:none;height:clamp(320px,55vh,440px)}.mmv.inl .tg[data-m="lv"]{display:none}}`;
     document.head.appendChild(st);
   }
   const TB = `<div class="tb"><span class="seg rr">${["1M", "3M", "6M", "1Y", "2Y", "5Y", "Max"].map(r => `<button data-r="${r}">${r}</button>`).join("")}</span>

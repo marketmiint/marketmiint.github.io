@@ -9,7 +9,7 @@
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/nav.css?v=1d1ce6d5">
+<link rel="stylesheet" href="../assets/nav.css?v=19df3a0a">
 <link rel="stylesheet" href="../assets/mm.css?v=47ad829b">
 <style>
 /* Charts page: full-height app under the site header. Library: KLineChart v10 (Apache-2.0, assets/klc.js). */
@@ -343,6 +343,9 @@ body.popped #po{display:none}
   .cside{right:0;top:0;width:88vw}
   .cside:not([hidden]) ~ .crail{display:none}
 }
+/* phone held sideways: one header row and a slim bar, so the candles get the height */
+@media (max-height:500px) and (orientation:landscape){.cp{min-height:0}.cp .ctop{flex-wrap:nowrap;padding:3px 8px}.cp .ctop .brandmini span{display:none}.cp .cbot{height:26px;padding-top:0;padding-bottom:0}}
+@media (max-height:500px) and (orientation:landscape) and (max-width:720px){.cp .ctools{padding-top:0;padding-bottom:0}.cp#cp .crail{top:34px}}
 /* dark mode fixes */
 @media (prefers-color-scheme: dark){
 :root:not([data-theme="light"]) .ctools button.on,:root:not([data-theme="light"]) .crail button.on,:root:not([data-theme="light"]) .cbot .bb.on,:root:not([data-theme="light"]) .dbar .b.on,:root:not([data-theme="light"]) .bocat{background:#14281f;color:#5fdca5}
@@ -393,7 +396,7 @@ body.popped #po{display:none}
 <body data-root="../" class="cpg">
 <script>document.body.classList.add("full"); if (/[?&]full=1\b/.test(location.search)) document.body.classList.add("popped");</script>
 <script src="../assets/mm.js?v=de39ceb1"></script>
-<script src="../assets/mmchart.js?v=973b15b6"></script>
+<script src="../assets/mmchart.js?v=f662e982"></script>
 <script src="../assets/klc.js"></script>
 <script src="../assets/mmsync.js?v=d59541e6"></script>
 <main class="cp" id="cp">
@@ -510,6 +513,10 @@ body.popped #po{display:none}
     const top = h ? h.getBoundingClientRect().bottom + scrollY : 0, bot = b && getComputedStyle(b).display !== "none" ? b.offsetHeight : 0;
     $("#cp").style.setProperty("--ch", Math.max(520, innerHeight - top - bot) + "px"); chart && chart.resize(); };
   addEventListener("resize", fit);
+  // turning a phone changes the height a lot: size the volume and indicator panes again (only then, so dragged sizes stay)
+  let wasShort = innerHeight <= 500;
+  addEventListener("resize", () => { const short = innerHeight <= 500; if (short === wasShort) return; wasShort = short;
+    setTimeout(() => { if (!chart) return; chart.resize(); for (const it of P.ind) if (!it.main) chart.setPaneOptions({ id: "p_" + it.n, height: paneH(it.n) }); }, 250); });
 
   // ---------- custom indicators: Supertrend, ATR, and the events layer
   const atrList = (L, n) => { const out = []; let a = null;
@@ -1247,7 +1254,7 @@ body.popped #po{display:none}
   const COLORS = ["#2563eb", "#d97706", "#7c3aed", "#0e9384", "#db2777", "#dc2626", "#65a30d", "#0891b2"];
   // lower panels share at most 45% of the chart, so the price chart always stays readable
   const paneH = n => { const subs = P.ind.filter(x => !x.main).length || 1, room = ($("#kc").clientHeight || 600) * 0.45;
-    return Math.max(30, Math.min(n === "VOL" ? 90 : 110, Math.floor(room / subs))); };
+    return Math.max(30, Math.min(n === "VOL" ? (($("#kc").clientHeight || 600) < 420 ? 40 : 90) : 110, Math.floor(room / subs))); };
   function applyInd() {
     chart.getIndicators().forEach(i => { if (i.name !== "MMEV") chart.removeIndicator({ id: i.id }); });
     for (const it of P.ind) {

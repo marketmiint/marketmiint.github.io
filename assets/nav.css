@@ -44,6 +44,7 @@
   .mmb svg{width:20px;height:20px}
   body{padding-bottom:64px}
 }
+@media (max-width:480px){.mmh .mmlive{font-size:0;gap:0}.mmh .mmlive:not(.on)::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--h-muted)}}   /* small phones: keep the dot, give the search box the room */
 .mmsheet{position:fixed;inset:0;z-index:1001;background:rgba(20,19,17,.4);display:flex;align-items:flex-end}
 .mmsheet[hidden]{display:none}
 .mmsheet .box{background:var(--h-raise);color:var(--h-ink);width:100%;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
