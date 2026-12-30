@@ -9,7 +9,7 @@
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/nav.css?v=975bebf0">
+<link rel="stylesheet" href="../assets/nav.css?v=1d1ce6d5">
 <link rel="stylesheet" href="../assets/mm.css?v=47ad829b">
 <style>
 /* Charts page: full-height app under the site header. Library: KLineChart v10 (Apache-2.0, assets/klc.js). */
@@ -2383,7 +2383,8 @@ body.popped #po{display:none}
   function parseTf(v) {
     const m = /^(\d{1,3})\s*([a-z]*)$/i.exec(v.trim()); if (!m) return null;
     const n = +m[1], u = m[2].toLowerCase();
-    if (!u || /^(s|sec|secs|second|seconds|min|mins|minute|minutes|h|hr|hrs|hour|hours)$/.test(u))
+    if (!u) return null;                                       // a bare number: still typing
+    if (/^(s|sec|secs|second|seconds|min|mins|minute|minutes|h|hr|hrs|hour|hours)$/.test(u))
       return { err: "Minute and hour candles are not available: our free data is end-of-day, so the smallest candle is 1 day (1D)." };
     const p = /^d(ay|ays)?$/.test(u) ? "d" : /^w(k|ks|eek|eeks)?$/.test(u) ? "w" : /^(m|mo|mon|month|months)$/.test(u) ? "m" : /^y(r|rs|ear|ears)?$/.test(u) ? "y" : null;
     if (!p || n < 1) return null;
@@ -2392,9 +2393,11 @@ body.popped #po{display:none}
     return { p, n };
   }
   const kVal = () => { const v0 = $("#kq").value.trim(); return KMODE === "tf" && /^[a-z]+$/i.test(v0) ? "1" + v0 : v0; };
+  // candle size or a company name? Some symbols start with a digit (360ONE, 3MINDIA)
+  const tfMode = v => KMODE === "tf" || (/^\d/.test(v) && (!!parseTf(v) || !findStocks(v).length));
   function kdDraw() {
     const v = kVal();
-    if (/^\d/.test(v) || KMODE === "tf") { const t = parseTf(v); kItems = []; $("#kl").innerHTML = "";
+    if (tfMode(v)) { const t = parseTf(v); kItems = []; $("#kl").innerHTML = "";
       $("#kh").innerHTML = !t ? "Candle size: a number and <b>D</b>, <b>W</b>, <b>M</b> or <b>Y</b>. <kbd>1D</kbd> daily · <kbd>2W</kbd> two weeks · <kbd>3M</kbd> three months · <kbd>1Y</kbd> yearly"
         : t.err ? esc(t.err) : `Press <kbd>Enter</kbd> for <b>${tfName(t.p, t.n)}</b> candles`; return; }
     kItems = findStocks(v); kOn = Math.min(kOn, Math.max(0, kItems.length - 1));
@@ -2411,7 +2414,7 @@ body.popped #po{display:none}
     else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!kItems.length) return; kOn = (kOn + (e.key === "ArrowDown" ? 1 : -1) + kItems.length) % kItems.length; kdDraw();
       const on = $("#kl .ki.on"); on && on.scrollIntoView({ block: "nearest" }); }
     else if (e.key === "Enter") { e.preventDefault(); const v = kVal();
-      if (/^\d/.test(v) || KMODE === "tf") { const t = parseTf(v); if (t && !t.err) { kdClose(); setPer(t.p, t.n); hint(tfName(t.p, t.n) + " candles"); } return; }
+      if (tfMode(v)) { const t = parseTf(v); if (t && !t.err) { kdClose(); setPer(t.p, t.n); hint(tfName(t.p, t.n) + " candles"); } return; }
       const r = kItems[kOn]; if (r) { kdClose(); go(r.s); } }
   });
   $("#kl").addEventListener("click", e => { const it = e.target.closest(".ki"); if (!it) return; const r = kItems[+it.dataset.i]; kdClose(); if (r) go(r.s); });
@@ -2501,7 +2504,8 @@ body.popped #po{display:none}
     showQ();
     $("#nm").innerHTML = "";
     $("#q").title = `${NAME} · ${(ROW && ROW.x) || "NSE"}${ROW && ROW.i ? " · " + ROW.i : ""}. Click to change stock.`;
-    if (!d) { $("#msg").innerHTML = `No price history for <b>&nbsp;${esc(sym)}&nbsp;</b> yet. Try another stock in the search box.`; $("#px").innerHTML = ""; $("#plb").hidden = true; return; }
+    if (!d) { $("#msg").innerHTML = `No price history for <b>&nbsp;${esc(sym)}&nbsp;</b> yet. Try another stock in the search box.`; $("#px").innerHTML = ""; $("#plb").hidden = true; try { if (idx && !ROW && !MMChart.INDICES[sym] && localStorage.getItem("mmk_last") === sym) localStorage.removeItem("mmk_last"); } catch (e) {} return; }
+    try { localStorage.setItem("mmk_last", sym); } catch (e) {}   // only a stock that has a chart is reopened next time
     D = { d: d.d.map(x => Object.assign({}, x)), w: d.w.map(x => Object.assign({}, x)) };
     liveMerge(); MM.liveShown && MM.liveShown();
     EV = d.ev || ev; buildEvents(); drawSide(); head();
@@ -2550,7 +2554,7 @@ body.popped #po{display:none}
     document.getElementById("cob").addEventListener("click", () => open(true));
     document.getElementById("coc").addEventListener("click", () => open(false));
     document.addEventListener("keydown", e => { if (e.key === "Escape" && B.classList.contains("coopen")) open(false); }); }
-  const _go = go; go = (s, p) => { try { localStorage.setItem("mmk_last", String(s).toUpperCase()); } catch (e) {} try { mmCompany(String(s).toUpperCase().trim()); } catch (e) {} return _go(s, p); };
+  const _go = go; go = (s, p) => { try { mmCompany(String(s).toUpperCase().trim()); } catch (e) {} return _go(s, p); };
   requestAnimationFrame(() => { fit(); go(first); });
 })();
 </script>

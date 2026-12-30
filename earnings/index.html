@@ -9,7 +9,7 @@
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/nav.css?v=975bebf0">
+<link rel="stylesheet" href="../assets/nav.css?v=1d1ce6d5">
 <link rel="stylesheet" href="../assets/mm.css?v=47ad829b">
 <style>
 #resP .fbar select,#upP .fbar select{max-width:144px}#resP .fbar input,#upP .fbar input{width:160px}.g2{gap:8px 24px}
@@ -93,13 +93,14 @@ td .co{max-width:260px}
     const old = Object.fromEntries(er.seasons.map(x => [x.label, Object.fromEntries(x.rows.map(r => [r.s, r]))]));
     er.seasons = Object.entries(sj.seasons).map(([label, sea]) => {
       const prev = old[label] || {};
-      const sane = (x, fresh) => (x == null || (fresh != null && Math.abs(x - fresh) > 100)) ? fresh : x; // old posted value off by a lot = wrong units; trust the fresh season number
       const rows = sea.rows.map(r => {
         const o = prev[r.sym] || {}, b = by[r.sym] || {}, k = cards[r.sym + "|" + sea.period] || {};
         return Object.assign({}, o, { s: r.sym, n: b.n || o.n || r.name, d: r.day, m: r.mcap || o.m, sec: r.sector || o.sec,
           mv: r.move, d1: r.day1, rt: MM.rtName(r.rating) || null, sc: r.score, lg: o.lg ?? b.lg ?? 0, p: b.p ?? o.p ?? r.price, c: b.c ?? o.c,
-          sales: o.sales ?? k.sales ?? r.sales, pat: o.pat ?? k.pat ?? r.pat, opm: o.opm ?? (r.op != null && r.sales ? Math.round(r.op / r.sales * 1000) / 10 : null),
-          sy: sane(o.sy ?? k.sales_yoy, r.sales_yoy), py: sane(o.py ?? k.pat_yoy, r.pat_yoy), url: o.url || k.url });
+          // season figure first; its growth and margin must come from the same source as the figure (older files may be standalone-only)
+          sales: r.sales ?? o.sales ?? k.sales, pat: r.pat ?? o.pat ?? k.pat,
+          opm: r.sales != null ? (r.op != null && r.sales ? Math.round(r.op / r.sales * 1000) / 10 : null) : o.opm ?? null,
+          sy: r.sales != null ? r.sales_yoy : o.sy ?? k.sales_yoy, py: r.pat != null ? r.pat_yoy : o.py ?? k.pat_yoy, url: o.url || k.url });
       }).sort((a, b) => (b.d || "").localeCompare(a.d || ""));
       return { label, period: sea.period, asof: sea.asof, rows };
     });
@@ -193,7 +194,7 @@ td .co{max-width:260px}
     const ucap = document.getElementById("ucap").value, usec = document.getElementById("usec").value;
     const day = n => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
     const up = (er.upcoming || []).filter(u => (!uf || u.s.includes(uf) || (u.n || "").toUpperCase().includes(uf)) && (!ucap || capOf(u.m) === ucap) && (!usec || u.sec === usec)
-      && (!uw || (uw === 1 ? u.d === day(0) : uw === 2 ? u.d === day(1) : u.d >= day(0) && u.d <= day(6)))).sort((a, b) => a.d.localeCompare(b.d));
+      && u.d >= day(0) && (!uw || (uw === 1 ? u.d === day(0) : uw === 2 ? u.d === day(1) : u.d <= day(6)))).sort((a, b) => a.d.localeCompare(b.d));
     document.getElementById("ucnt").textContent = up.length + " companies";
     let last = "", html = "";
     for (const u of up) {

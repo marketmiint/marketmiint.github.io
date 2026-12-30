@@ -312,7 +312,7 @@ function spark(r) {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" points="${v.map((y, i) => X(i).toFixed(1) + "," + Y(y).toFixed(1)).join(" ")}"/></svg>`;
 }
 const pill = v => v == null ? `<span class="pill flat">–</span>` : `<span class="pill ${v > 0 ? "up" : v < 0 ? "down" : "flat"}">${pp(v)}</span>`;
-const small = v => v == null || Math.abs(v) < 0.005 ? "no change" : `<span class="${cls(v)}">${v > 0 ? "▲" : "▼"} ${Math.abs(v).toFixed(2)}</span> in 3 mo`;
+const small = v => v == null ? `<span class="muted">–</span> in 3 mo` : Math.abs(v) < 0.005 ? "no change" : `<span class="${cls(v)}">${v > 0 ? "▲" : "▼"} ${Math.abs(v).toFixed(2)}</span> in 3 mo`;
 function inList(r, L) {
   const q = $("#iQ").value.trim().toLowerCase(), sec = $("#iSec").value;
   return L.f(r) && (!ist.cap || capOf(r.mcap) === ist.cap) && (!sec || r.sector === sec) && (!q || (r.sym + " " + r.name).toLowerCase().includes(q));

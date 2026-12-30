@@ -9,7 +9,7 @@
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/nav.css?v=975bebf0">
+<link rel="stylesheet" href="../assets/nav.css?v=1d1ce6d5">
 <link rel="stylesheet" href="../assets/mm.css?v=47ad829b">
 <style>
 .ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -247,10 +247,11 @@ th.s{cursor:pointer;user-select:none;white-space:nowrap}th.s:hover,th.s.on{color
   $("asof").textContent = "Updated " + (D.made || "").slice(0, 10);
 
   const qlab = iso => { const y = +iso.slice(0, 4), m = +iso.slice(5, 7); const q = { 6: 1, 9: 2, 12: 3, 3: 4 }[m]; const fy = m > 3 ? y + 1 : y; return q ? `Q${q}FY${String(fy).slice(2)}` : iso; };
+  const asOf = (q, fd) => fd && fd < q ? fd : q;   // a figure cannot be newer than the filing it came from
   const bars = (pts, w = 78, h = 28, n = 10, rr) => {
     const pp = pts.slice(-n), a = pp.map(p => p[1]); if (!a.length) return "";
     const hi = Math.max(...a), bw = w / a.length;
-    return `<svg class="bars" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">` + a.map((v, i) => { const bh = Math.max(2, v / hi * (h - 1)); return `<rect class="${i === a.length - 1 ? "l" : ""}" x="${(i * bw + 1).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${bh.toFixed(1)}">data-tp="${qlab(pp[i][0])} (as of ${fmtDate(pp[i][0])})&lt;br&gt;&lt;b&gt;Order book: ${rr ? val(rr, v) : crs(v)}&lt;/b&gt;"></rect>`; }).join("") + "</svg>";
+    return `<svg class="bars" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">` + a.map((v, i) => { const bh = Math.max(2, v / hi * (h - 1)); return `<rect class="${i === a.length - 1 ? "l" : ""}" x="${(i * bw + 1).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" data-tp="${qlab(pp[i][0])} (as of ${fmtDate(rr && i === a.length - 1 ? asOf(pp[i][0], rr.fd) : pp[i][0])})&lt;br&gt;&lt;b&gt;Order book: ${rr ? val(rr, v) : crs(v)}&lt;/b&gt;"></rect>`; }).join("") + "</svg>";
   };
   const val = (r, v = r.v) => r.u === "MW" ? (v >= 1000 ? (v / 1000).toFixed(1) + "K MW" : Math.round(v) + " MW") : crs(v);
   const bad = r => !!r.chk || (r.u !== "MW" && r.br != null && (r.br < 0.05 || r.br > 8));  // flagged, or order book wildly out of line with revenue
@@ -299,7 +300,7 @@ th.s{cursor:pointer;user-select:none;white-space:nowrap}th.s:hover,th.s.on{color
         mc: `<td>${r.mc ? crs(r.mc) : `<span title="No market value found">–</span>`}</td>`,
         nw: `<td>${NW[r.s] ? `<b>${crs(NW[r.s][0])}</b><small>${NW[r.s][1]} order${NW[r.s][1] > 1 ? "s" : ""}</small>` : '<span class="muted">–</span>'}</td>`,
         mo: `<td>${r.u !== "MW" && r.mc ? (r.mc / r.v).toFixed(1) + "x" : `<span title="Needs market value and a rupee order book">–</span>`}</td>`,
-        q: `<td class="${stale(r.q) ? "stale" : ""}">${fmtDate(r.q)}</td>`,
+        q: `<td class="${stale(r.q) ? "stale" : ""}">${fmtDate(asOf(r.q, r.fd))}</td>`,
         fd: `<td>${fmtDate(r.fd)}</td>`,
         h: `<td><div class="hsp">${bars(r.ob, 78, 28, 10, r)}<span class="t"><b>${val(r)}</b>${bad(r) ? '<span class="chk" title="Looks wrong or unusual. Verify with the source.">check</span>' : ""}<br>${gtxt(r[S.w])}</span></div></td>`};
       const td = COLS.filter(c => show(c[0])).map(c => cell[c[0]]);
@@ -329,7 +330,7 @@ th.s{cursor:pointer;user-select:none;white-space:nowrap}th.s:hover,th.s.on{color
     const last = pts[pts.length - 1];
     const cell = (t, v) => `<div><small>${t}</small><b>${v}</b></div>`;
     $("modal").querySelector(".md").innerHTML = `<div class="hd"><div><h3>Order book history · ${esc(r.n)}</h3><small>NSE: ${esc(r.s)} · values in ₹ Cr</small></div><button class="x" aria-label="Close">×</button></div>
-      <div class="mk">${cell("Latest order book", val(r))}${cell("As of", fmtDate(r.q))}${cell("Data points", pts.length)}${cell("3M / 6M", gtxt(r.g3) + " / " + gtxt(r.g6))}${cell("1Y", gtxt(r.g1))}</div>
+      <div class="mk">${cell("Latest order book", val(r))}${cell("As of", fmtDate(asOf(r.q, r.fd)))}${cell("Data points", pts.length)}${cell("3M / 6M", gtxt(r.g3) + " / " + gtxt(r.g6))}${cell("1Y", gtxt(r.g1))}</div>
       <div class="mc">${svg}</div>
       ${(() => { const ok = x => /^[A-Z]/.test(x) && x.length > 25 && x.length < 320 && /order/i.test(x) && ((x.match(/\d/g) || []).length / x.length) < .25 && !/(Others|Total)\s+\d/.test(x) && !/(\d[\d,.]*\s+){3,}\d/.test(x);
         const clean = t => { const f = String(t || "").replace(/\s+/g, " "); let r = f.split(/(?<=[.!?])\s+(?=[A-Z])/).map(x => x.trim()).filter(ok);
@@ -340,7 +341,7 @@ th.s{cursor:pointer;user-select:none;white-space:nowrap}th.s:hover,th.s.on{color
     $("modal").querySelector(".x").onclick = close;
     $("addc").onclick = () => { if (!S.cmp.includes(r.s)) S.cmp.push(r.s); close(); setView("cmp"); };
     $("modal").querySelectorAll(".bb").forEach(g => {
-      g.onmousemove = e => { const p = pts[g.dataset.i]; tip.hidden = false; tip.innerHTML = `${qlab(p.q)} · as of ${fmtDate(p.q)}<br><b>Order book: ${val(r, p.v)}</b>${qo(p.q)}${p.fd ? "<br>Filed " + fmtDate(p.fd) : ""}`; tip.style.left = Math.min(innerWidth - 220, e.clientX + 12) + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+      g.onmousemove = e => { const p = pts[g.dataset.i]; tip.hidden = false; tip.innerHTML = `${qlab(p.q)} · as of ${fmtDate(asOf(p.q, p.fd))}<br><b>Order book: ${val(r, p.v)}</b>${qo(p.q)}${p.fd ? "<br>Filed " + fmtDate(p.fd) : ""}`; tip.style.left = Math.min(innerWidth - 220, e.clientX + 12) + "px"; tip.style.top = (e.clientY + 14) + "px"; };
       g.onmouseleave = () => tip.hidden = true;
       g.onclick = () => { const p = pts[g.dataset.i]; if (p.u) window.open(p.u, "_blank", "noopener"); };
     });
@@ -408,7 +409,7 @@ th.s{cursor:pointer;user-select:none;white-space:nowrap}th.s:hover,th.s.on{color
   $("cpp").onclick = () => { CO.pg--; drawCo(); }; $("cpn").onclick = () => { CO.pg++; drawCo(); };
   $("crf").onclick = () => { ORD = OLD = null; drawCo(); };
   const dl = (name, head, rows) => { const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"'; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([[head, ...rows].map(r => r.map(q).join(",")).join("\n")], { type: "text/csv" })); a.download = name; a.click(); };
-  $("csv").onclick = () => dl("order-book.csv", ["Symbol", "Company", "Sector", "Order book (Cr)", "Unit", "As of", "3M %", "6M %", "1Y %", "Revenue (Cr)", "Book/Revenue", "Market cap (Cr)", "Last updated", "Source"], rows().map(r => [r.s, r.n, r.i, r.v, r.u || "Cr", r.q, r.g3, r.g6, r.g1, r.rev, r.br, r.mc, r.fd, MM.DATA]));
+  $("csv").onclick = () => dl("order-book.csv", ["Symbol", "Company", "Sector", "Order book (Cr)", "Unit", "As of", "3M %", "6M %", "1Y %", "Revenue (Cr)", "Book/Revenue", "Market cap (Cr)", "Last updated", "Source"], rows().map(r => [r.s, r.n, r.i, r.v, r.u || "Cr", asOf(r.q, r.fd), r.g3, r.g6, r.g1, r.rev, r.br, r.mc, r.fd, MM.DATA]));
   $("rfs").onclick = () => location.reload();
 
   // ---- Order view: every order as one flat list (the video's second tab)
@@ -652,7 +653,7 @@ th.s{cursor:pointer;user-select:none;white-space:nowrap}th.s:hover,th.s.on{color
   TT("#q", "Type a company name or symbol.");
   $("colb").onclick = e => { e.stopPropagation(); $("cmenu").hidden = !$("cmenu").hidden; $("fpan").hidden = true; };
   document.addEventListener("click", e => { if (!e.target.closest(".cm")) { $("cmenu").hidden = true; $("fpan").hidden = true; $("ovcm").hidden = true; $("ovfp").hidden = true; } });
-  loadOrders(false).then(() => { (ORD || []).forEach(o => { const r = R.find(x => x.s === o.s); if (r && o.d > r.q && o.v) { const z = NW[o.s] = NW[o.s] || [0, 0]; z[0] += o.v; z[1]++; } }); draw(); });
+  loadOrders(false).then(() => { (ORD || []).forEach(o => { const r = R.find(x => x.s === o.s); if (r && o.d > asOf(r.q, r.fd) && o.v) { const z = NW[o.s] = NW[o.s] || [0, 0]; z[0] += o.v; z[1]++; } }); draw(); });
   draw();
   if (P.get("ct") && [...$("ctf").options].some(o => o.value === P.get("ct"))) $("ctf").value = P.get("ct");
   if (P.get("p") && [...$("ovtf").options].some(o => o.value === P.get("p"))) $("ovtf").value = P.get("p");

@@ -25,9 +25,11 @@
 .mmh .hs input:focus{border-color:var(--h-acc)}
 .mmh.home .hs{display:none}
 .mmh :is(a,button,input):focus-visible,.mmb :is(a,button):focus-visible{outline:2px solid var(--h-acc);outline-offset:2px}
-@media (max-width:1240px){.mmh .in{gap:24px}.mmh .tabs{gap:20px}.mmh .hs{width:200px}.mmh .mmlive span{display:none}}
-@media (max-width:1100px){.mmh .in{padding:0 24px;gap:20px}.mmh .tabs{gap:16px;font-size:14px}.mmh .hs{width:160px}.mmh .brand span{display:none}}
-@media (min-width:761px) and (max-width:860px){.mmh .in{gap:16px}.mmh .tabs{gap:12px}.mmh .hs{width:120px}.mmh .mmlive{font-size:0;gap:0}}
+@media (max-width:1400px){.mmh .in{padding:0 32px;gap:20px}.mmh .tabs{gap:18px}.mmh .hs{width:180px}}
+@media (max-width:1240px){.mmh .in{padding:0 24px;gap:16px}.mmh .tabs{gap:14px}.mmh .hs{width:150px}.mmh .mmlive span{display:none}}
+@media (max-width:1180px){.mmh .brand span{display:none}}
+@media (max-width:1100px){.mmh .in{padding:0 24px;gap:16px}.mmh .tabs{gap:13px;font-size:14px}.mmh .hs{width:130px}.mmh .brand span{display:none}}
+@media (min-width:761px) and (max-width:1024px){.mmh .in{padding:0 16px;gap:12px}.mmh .tabs{gap:9px;font-size:13px}.mmh .hs{width:110px}.mmh .mmlive{font-size:0;gap:0}}
 
 .mmb{display:none}
 @media (max-width:760px){

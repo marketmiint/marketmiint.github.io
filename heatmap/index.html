@@ -154,7 +154,7 @@ function draw() {
     : Object.entries(GR).map(([k, v]) => `<span style="display:flex;gap:4px;align-items:center"><b style="width:10px;height:10px;border-radius:3px;background:${v[1]};display:inline-block"></b>${k}</span>`).join("") + `<span>· grey = not graded yet</span>`;
   const top = mv.slice().sort((a, b) => b.move - a.move);
   const list = (arr, t) => `<div class="panel"><h2>${t}</h2>${arr.map(r => `<div class="mini" data-s="${esc(r.sym)}"><div>${esc(r.name)}<small>${fmtDay(r.day)}${r.rating ? " · " + r.rating : ""}</small></div><div class="r ${cls(r.move)}">${pc(r.move)}</div></div>`).join("") || `<div class="empty">Nothing yet</div>`}</div>`;
-  $("#movers").innerHTML = list(top.slice(0, 8), "Top gainers since results") + list(top.slice(-8).reverse(), "Top losers since results");
+  $("#movers").innerHTML = list(top.filter(r => r.move > 0).slice(0, 8), "Top gainers since results") + list(top.filter(r => r.move < 0).slice(-8).reverse(), "Top losers since results");
   const secs = {};
   rows.forEach(r => (secs[r.sector || "Other"] = secs[r.sector || "Other"] || []).push(r));
   const order = Object.entries(secs).sort((a, b) => (a[0] === "Other") - (b[0] === "Other") || b[1].length - a[1].length);
